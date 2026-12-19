@@ -1,5 +1,10 @@
 # Histórico
 
+## Football Battle 0.3 — 2026-12-19
+- Portões estreitados para 42–60 unidades de largura, com progressão por etapa. Colisão desconta o raio da bolinha e a espessura visual do muro.
+- 50 simulações de física: 4 clubes, média 47,1 s; 20 clubes, média 53,4 s. Nenhum desempate por tempo nesses testes. Teste visual no navegador pendente.
+
+
 ## Football Battle 0.2 e Marble Wars 0.4 — 2026-12-19
 - Football Battle: início manual, contagem regressiva, abertura progressiva de portões, novos rotores, sobrevivência mínima até o duelo final (32 s). 100 simulações de física: duração de 32–35 s, além da contagem regressiva. Desempate por proximidade do centro se passar de 55 s.
 - Marble Wars: 4 ou 20 clubes, classificação resumida e obstáculos móveis recolhidos após 35 s; 45 simulações concluídas (15 por modo). Gravador acompanha o total de competidores.
