@@ -1,5 +1,11 @@
 # Histórico
 
+## Football Battle 0.2 e Marble Wars 0.4 — 2026-12-19
+- Football Battle: início manual, contagem regressiva, abertura progressiva de portões, novos rotores, sobrevivência mínima até o duelo final (32 s). 100 simulações de física: duração de 32–35 s, além da contagem regressiva. Desempate por proximidade do centro se passar de 55 s.
+- Marble Wars: 4 ou 20 clubes, classificação resumida e obstáculos móveis recolhidos após 35 s; 45 simulações concluídas (15 por modo). Gravador acompanha o total de competidores.
+- Teste de apresentação visual e gravação em navegadores reais pendente.
+
+
 ## Chaos Recorder 0.3 — 2026-12-19
 - Marble Wars e Football Battle: gravação local com narração opcional e efeitos de chegada/eliminação/vitória opcionais, mesclados em uma trilha.
 - Resoluções 405 × 720, 720 × 1280 e 1080 × 1920, a 30 FPS solicitados.
