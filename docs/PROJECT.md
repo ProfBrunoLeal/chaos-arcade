@@ -1,0 +1,2 @@
+# Chaos Arcade
+Estúdio independente de jogos HTML, CSS e JavaScript. Prioridades: portal HTTPS, Chicken Panic, Marble Wars, Football Battle e Trust Nothing. Testar antes de publicar. Preservar créditos audiovisuais; identificar simulações roteirizadas.
