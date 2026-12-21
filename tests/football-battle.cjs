@@ -23,7 +23,7 @@ for(const kind of Object.keys(names))for(const count of [4,20]){
 Math.random=savedRandom;
 document.querySelector('#arena').value='random';
 let selected=new Set();for(let i=0;i<100;i++){resetBattle(4,false);selected.add(arena)}
-if(selected.size!==4)throw Error('Random selection did not reach all four arenas');
+if(selected.size!==Object.keys(names).length)throw Error('Random selection did not reach all four arenas');
 return results;
 `)(document,{},()=>{});
-assert.equal(results.length,8);console.table(results);console.log('200 matches passed; random selection passed.');
+assert.equal(results.length,10);console.table(results);console.log('250 matches passed; random selection passed.');

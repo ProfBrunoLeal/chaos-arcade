@@ -1,5 +1,12 @@
 # Histórico
 
+## Football Battle 0.5 — Arena Insanity — 2026-12-21
+- Quinta arena opcional: engrenagens orbitais, prensas com deslocamento lateral e rotores contrarrotativos em fases sucessivas, com colisões físicas e transições graduais.
+- Rastros das bolinhas, partículas em eliminações e tela de vitória animada com vice-campeão e duração. Tudo desenhado no canvas gravável, sem serviços externos.
+- Mantidos todos os modos, quatro arenas anteriores, portões estreitos e gravador original. A escolha aleatória agora inclui as cinco arenas.
+- 250 simulações (25 por combinação): 45,43–57,42 s, 250 campeões únicos e nenhum desempate. Insanity: média 52,50 s (4 clubes), 55,04 s (20 clubes).
+- Renderizadas e conferidas as três fases e a tela final em Canvas local; gravação com microfone no celular continua pendente.
+
 ## Football Battle 0.4.1 — 2026-12-21
 - Arenas Clássica, Labirinto, Turbina e Fortaleza com escolha aleatória, em modos de 4 e 20 clubes.
 - Mantidos os portões estreitos até 49 s; após esse ponto, abertura progressiva de até 76 unidades para favorecer eliminações naturais no final.
