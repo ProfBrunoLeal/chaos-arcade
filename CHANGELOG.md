@@ -1,5 +1,11 @@
 # Histórico
 
+## Marble Wars 0.7 — Marble Championship — 2026-12-21
+- Dois campeonatos eliminatórios independentes: 20 clubes (4 baterias de 5, dois classificados por bateria, 2 semifinais de 4, final de 4) e 40 bolinhas (4 baterias de 10, quatro classificados por bateria, 2 semifinais de 8, final de 8). Sorteio inicial, cruzamentos alternados por posição de chegada e campeão determinado na final.
+- Painel expansível de chaveamento, identificação da etapa no canvas vertical, vagas, classificados e campeão/vice. Largada manual e gravação separada de cada bateria; após o resultado, o botão inicia a próxima etapa. Reinício antes do resultado não avança a competição.
+- As quatro pistas, seleção aleatória, corridas livres e modo roteirizado foram preservados. O campeonato é físico, sem resultados predefinidos. O estado do torneio fica na sessão atual; recarregar ou abandonar o formato perde o progresso.
+- 24 campeonatos completos (168 corridas), 180 corridas livres de regressão, todos os participantes chegaram. 20 clubes: 33,50–59,98 s por corrida; 40 bolinhas: 34,72–48,55 s, sem contagem regressiva. Prévia em Canvas da bateria, classificados e final; geração de textos e gravador simulados aprovados. Gravação real e voz no celular pendentes.
+
 ## Marble Wars 0.6 — Chaos Factory — 2026-12-21
 - Quarta pista, Fábrica do Caos, em três zonas: rampas basculantes, pistões extensíveis, alçapões articulados e rotores. Os mecanismos são obstáculos físicos com colisões por cápsula e velocidade dos pontos de contato, não apenas animações decorativas.
 - Mantidos os modos de 4, 20 e 40 participantes, seleção aleatória, humor roteirizado e Production Studio.

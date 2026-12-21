@@ -20,7 +20,7 @@ function highlights(duration,marks){
 }
 function publication(info){
  const roster=(info?.clubs||[]).map(c=>c.name||c.code),game=info?.gameName||'Football Battle',marble=game==='Marble Wars',duel=roster.length===2?roster.join(' × '):roster.length+(info?.kind==='marbles'?' bolinhas':' clubes');
- const title=(info?.scripted?'Humor roteirizado · ':'')+(info?.winner?duel+' | '+info.winner.name+(marble?' venceu!':info.stage&&info.stage!=='GRANDE FINAL'?' venceu! ⚽':' campeão! ⚽'):duel+' | '+game+(marble?'':' ⚽'));
+ const title=(info?.scripted?'Humor roteirizado · ':'')+(info?.winner?duel+' | '+info.winner.name+(marble?(info.stage==='GRANDE FINAL'?' campeão!':' venceu!'):info.stage&&info.stage!=='GRANDE FINAL'?' venceu! ⚽':' campeão! ⚽'):duel+' | '+game+(marble?'':' ⚽'));
  const lines=[info?.winner?info.winner.name+(marble?' venceu a corrida':' venceu a disputa')+(info.vice?' e '+info.vice.name+' ficou em segundo lugar.':'.'):(marble?'Confira a corrida e descubra o vencedor.':'Confira a batalha e descubra o vencedor.'),info?.arena?(marble?'Pista: ':'Arena: ')+info.arena+'.':null,info?.stage?'Fase: '+info.stage+'.':null,info?.scripted?'Simulação humorística com resultado roteirizado.':null,marble?'Qual participante você escolhe para a próxima corrida?':'Qual clube você colocaria na próxima batalha?',marble?'#MarbleWars #ChaosArcade #MarbleRace #Shorts':'#FootballBattle #ChaosArcade #Futebol #Shorts'].filter(Boolean);
  return{title,description:lines.join('\n')};
 }

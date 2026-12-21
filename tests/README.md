@@ -113,3 +113,21 @@ node tests/production.cjs
 ## Marble Wars (v0.6)
 
 O mesmo teste agora abrange as quatro pistas (180 corridas, 45 na Fábrica do Caos) e verifica deslocamento, velocidades finitas e contato físico dos quatro tipos novos de mecanismos. As 135 corridas anteriores mantiveram os resultados. Na Fábrica do Caos, o tempo total de jogo foi de 34,9–46,6 s com 4, 37,6–45,1 s com 20 e 38,1–45,3 s com 40 bolinhas. Todas as bolinhas chegaram à meta. Apresentação das três zonas e pódio conferidos em Canvas local. Gravação no navegador e voz no celular ainda não testadas nesta versão.
+
+## Marble Championship (v0.7)
+
+```sh
+node tests/marble-championship.cjs
+node tests/marble-wars.cjs
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+12 campeonatos de cada formato (24 completos, 168 corridas). Verifica sorteio sem duplicatas, quantidades por bateria, classificação fiel à ordem de chegada, cruzamento, avanço único, reinício sem avanços, resultado da final, metadados da gravação, novo campeonato e retorno à corrida livre. Os 180 testes de corrida livre mantiveram os resultados da v0.6.
+
+| Participantes | Corridas | Duração mínima | Duração máxima | Campeões distintos |
+|---:|---:|---:|---:|---:|
+| 20 | 84 | 33,50 s | 59,98 s | 7 |
+| 40 | 84 | 34,72 s | 48,55 s | 10 |
+
+Sem contagem regressiva. Todos cruzaram a meta. Prévia de início, classificação e grande final inspecionada em Canvas local. Progresso do campeonato não persiste ao recarregar. Teste real de gravação e voz pendente.
