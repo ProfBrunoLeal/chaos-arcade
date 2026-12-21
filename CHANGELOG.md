@@ -1,5 +1,13 @@
 # Histórico
 
+## Football Battle 0.9 — Spectacle — 2026-12-21
+- Apresentação vertical de confronto na contagem regressiva existente: marcadores e nomes dos clubes nos duelos e confrontos de quatro, grade com vinte participantes nos demais. Cenário de estádio com arquibancada e iluminação.
+- Identificação de eliminações por nome, troféu, celebração, nome completo do vencedor e vice. Botão Espetáculo ON/OFF mantém apresentação alternativa clássica. Sem ampliar o tempo de jogo ou da contagem regressiva.
+- Efeitos originais sintetizados por Web Audio: apito de início, ambiente de torcida estilizado, impacto de eliminação, anúncio de duelo e fanfarra da vitória. Som local opcional e mixagem opt-in no gravador; voz direta continua disponível.
+- Chaos Recorder 0.6: rota de áudio de estádio aditiva para Football Battle, sem mudar a política de microfone ou os demais jogos.
+- 545 partidas de regressão (250 livres, 170 de campeonato, 125 duelos), zero desempates. Testes de eventos, amostras de áudio, isolamento do RNG e mixagem simulada aprovados. Prévia renderizada em Canvas local.
+- Sons são sintetizados, não gravações reais de torcida. Reprodução e gravação de áudio no aparelho real ainda dependem de teste.
+
 ## Football Battle 0.8 — Rivalries — 2026-12-21
 - Catálogo de 67 clubes com siglas, nomes e marcadores gráficos originais baseados em cores; 21 seleções prontas de 2, 4 ou 20 clubes, incluindo clássicos brasileiros, rivalidades internacionais, seleções continentais e Mundial personalizado. Não são listas oficiais de competições reais.
 - Duelo de 2 clubes no modo livre, mais seleção livre de 2, 4 ou 20 clubes com busca por nome/sigla e validação de quantidade. Campeonatos continuam nos formatos de 4 ou 20.

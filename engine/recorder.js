@@ -1,4 +1,4 @@
-/* Chaos Recorder 0.4 — direct microphone, live level and test preview */
+/* Chaos Recorder 0.6 — direct microphone, live level and test preview */
 (()=>{
 'use strict';
 const canvas=document.querySelector('canvas'),btn=document.querySelector('#capture'),status=document.querySelector('#capture-status'),reset=document.querySelector('#start,#restart');
@@ -14,6 +14,7 @@ const Audio=window.AudioContext||window.webkitAudioContext;
 function resize(w){canvas.width=w;canvas.height=Math.round(w*nativeH/nativeW);canvas.getContext('2d').setTransform(w/nativeW,0,0,canvas.height/nativeH,0,0)}
 const tracks=s=>s?.getTracks().forEach(t=>t.stop());
 window.chaosRecorderTone=freq=>{const s=session;if(!s?.mix||!s.effects||s.recorder?.state!=='recording')return;try{const a=s.mix,o=a.createOscillator(),v=a.createGain();o.frequency.value=freq;v.gain.setValueAtTime(.07,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+.12);o.connect(v);v.connect(s.destination);o.start();o.stop(a.currentTime+.13)}catch(e){}};
+window.chaosRecorderStadium=event=>{const s=session;if(!s?.mix||!s.effects||s.recorder?.state!=='recording')return;try{window.chaosStadiumSound?.(s.mix,s.destination,event)}catch(e){}};
 function cleanup(s){clearInterval(s.timer);clearInterval(s.meterTimer);clearTimeout(s.expire);tracks(s.video);tracks(s.mic);tracks(s.destination?.stream);if(s.mix&&s.mix.state!=='closed')s.mix.close().catch(()=>{});if(s.resized)resize(nativeW);if(session!==s)return;session=null;quality.disabled=false;fx.disabled=false;btn.disabled=false;voice.disabled=false;reset.disabled=false;test.hidden=true;meterBox.hidden=true;btn.textContent='Gravar partida';voice.textContent='🎙 Gravar com voz'}
 function stop(s){if(s.recorder?.state==='recording'){btn.disabled=true;voice.disabled=true;s.recorder.stop()}}
 function fail(s,e){s.failed=true;cleanup(s);status.textContent=e.name==='NotAllowedError'?'Microfone não autorizado. Abra no Chrome e permita o microfone nas configurações do site.':e.name==='NotFoundError'?'Nenhum microfone encontrado.':'Não foi possível gravar: '+(e.message||e.name)}

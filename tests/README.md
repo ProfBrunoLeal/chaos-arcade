@@ -79,3 +79,13 @@ Valida 67 clubes, 21 seleções prontas, 125 duelos (25 sementes por arena), sel
 | Insanity | 25 | 45,33 s | 55,73 s | 0 |
 
 Regressão: testes de Legends, 250 batalhas livres e 20 torneios (170 disputas) aprovados. Prévia de duelo e Mundial inspecionada em Canvas local.
+
+## Spectacle (v0.9)
+
+```sh
+node tests/spectacle.cjs
+```
+
+Valida sequência de eventos do duelo, ausência de som final repetido, geração de quatro efeitos de áudio com valores finitos e sem consumir aleatoriedade da física, retorno ao som clássico quando Espetáculo está desligado. Simula o MediaRecorder para confirmar roteamento ao destino de mixagem somente durante gravação com a opção de efeitos selecionada, liberação de sessão e gravação silenciosa sem trilha de áudio.
+
+Regressão: 250 batalhas livres, 170 disputas de campeonato, 125 duelos e testes de persistência (545 partidas principais), zero desempates por tempo, mesmos resultados da v0.8. Abertura de duelo, abertura de Mundial, arena e campeão renderizados em Canvas local. Pendente: reprodução dos efeitos e captura de voz/efeitos no navegador e aparelho reais.
