@@ -1,5 +1,12 @@
 # Histórico
 
+## Football Battle 0.4.1 — 2026-12-21
+- Arenas Clássica, Labirinto, Turbina e Fortaleza com escolha aleatória, em modos de 4 e 20 clubes.
+- Mantidos os portões estreitos até 49 s; após esse ponto, abertura progressiva de até 76 unidades para favorecer eliminações naturais no final.
+- Corrigidos o alinhamento da barra de tempo, o nome da fase de redução da arena e a versão exibida no portal. Gravador preservado.
+- 200 simulações determinísticas (25 por combinação): 45,43–57,07 s, um sobrevivente em cada partida, zero desempates; seleção aleatória validada.
+- Interface e início da partida da v0.4 conferidos no Chrome; a gravação com microfone e o desempenho em celulares reais ainda precisam de teste.
+
 ## Football Battle 0.3 — 2026-12-19
 - Portões estreitados para 42–60 unidades de largura, com progressão por etapa. Colisão desconta o raio da bolinha e a espessura visual do muro.
 - 50 simulações de física: 4 clubes, média 47,1 s; 20 clubes, média 53,4 s. Nenhum desempate por tempo nesses testes. Teste visual no navegador pendente.
