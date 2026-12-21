@@ -1,0 +1,32 @@
+// Run with node tests/production.cjs (no dependencies).
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'engine/production.js'),'utf8');
+const w={addEventListener(){}},recordings=[];
+class Recorder{
+ static isTypeSupported(){return true}
+ constructor(stream,opts){this.stream=stream;this.mimeType=opts?.mimeType||'video/webm';this.state='inactive';recordings.push(this)}
+ start(){this.state='recording'}
+ stop(){this.state='inactive';this.ondataavailable?.({data:new Blob(['fake video'],{type:this.mimeType})});this.onstop?.()}
+}
+w.MediaRecorder=Recorder;new Function('window','MediaRecorder',source)(w,Recorder);
+const studio=w.chaosProductionStudio;
+const marks=[{type:'kickoff',at:3},{type:'elimination',at:25},{type:'elimination',at:26},{type:'elimination',at:27},{type:'duel',at:48},{type:'champion',at:55}];
+const clips=studio.highlights(57.5,marks);
+assert.deepEqual(clips.map(c=>c.id),['final','action','intro']);assert.equal(clips[0].start,40);assert.equal(clips[0].end,57.5);assert.equal(clips[1].start,23);assert.equal(clips[1].end,41);assert.equal(studio.highlights(1,[]).length,0);
+const info={clubs:[{code:'BOT',name:'Botafogo'},{code:'FLA',name:'Flamengo'}],winner:{code:'BOT',name:'Botafogo'},vice:{code:'FLA',name:'Flamengo'},arena:'Insanity',stage:'SEMIFINAL 1'};
+assert(studio.publication(info).title.includes('Botafogo venceu'));assert(studio.publication({...info,stage:'GRANDE FINAL'}).title.includes('campeão'));assert(studio.publication(info).description.includes('Flamengo ficou em segundo'));
+// A fake playback engine checks seek, stream audio preservation, recording, download type, and cleanup.
+function videoFixture(withAudio){
+ const listeners=new Map(),tracks=[{kind:'video',stopped:false,stop(){this.stopped=true}}];
+ if(withAudio)tracks.push({kind:'audio',stopped:false,stop(){this.stopped=true}});
+ let t=0,timer;
+ return {controls:true,readyState:1,ended:false,get currentTime(){return t},set currentTime(v){t=v;queueMicrotask(()=>{const f=listeners.get('seeked');if(f){listeners.delete('seeked');f()}})},addEventListener(k,fn){listeners.set(k,fn)},removeEventListener(k){listeners.delete(k)},pause(){clearInterval(timer)},async play(){timer=setInterval(()=>{t+=.12},5)},captureStream(){return{getTracks:()=>tracks,getAudioTracks:()=>tracks.filter(x=>x.kind==='audio'),getVideoTracks:()=>tracks.filter(x=>x.kind==='video')}},tracks};
+}
+(async()=>{
+ const video=videoFixture(true),blob=await studio.cut(video,{start:5,end:7},{type:'video/webm',audioCount:1},()=>{});
+ assert(blob.size>0);assert.equal(recordings[0].stream.getAudioTracks().length,1);assert(video.tracks.every(t=>t.stopped));assert.equal(video.controls,true);assert.equal(video.currentTime,0);
+ const silent=videoFixture(false);
+ await assert.rejects(()=>studio.cut(silent,{start:2,end:4},{type:'video/webm',audioCount:1},()=>{}),/trilha de áudio/);assert(silent.tracks.every(t=>t.stopped));
+ await assert.rejects(()=>studio.cut({},{start:0,end:2},{},()=>{}),/não permite recortar/);
+ console.log('Highlights, social metadata, real-time clip routing, audio retention, fallback and cleanup passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});

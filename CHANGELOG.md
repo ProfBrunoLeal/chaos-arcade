@@ -1,5 +1,13 @@
 # Histórico
 
+## Football Battle 1.0 — Production Studio — 2026-12-21
+- Painel pós-gravação com vídeo completo preservado, sugestões de melhores momentos (abertura, sequência de eliminações e final), navegação por trechos e alternativa de recorte local por reprodução usando captureStream/MediaRecorder quando suportados. O recorte é um novo vídeo WebM ou MP4, não transcodificação garantida.
+- Título e descrição de publicação com nomes e resultado real, fase e arena; botões de cópia. Nada é publicado automaticamente.
+- Chaos Recorder 1.0: seleção automática, preferência MP4 ou WebM; indicação do formato realmente gravado e fallback. Metadados temporais das eliminações, duelo e vitória, mantendo o vídeo original. Teste de voz não inicia nem avança a disputa.
+- Áudio do trecho é preservado quando o navegador expõe a trilha de áudio original; se não disponibilizar, o sistema não exporta silenciosamente e mantém o original. A exportação ocorre em tempo real.
+- 545 partidas de regressão, zero desempates artificiais; testes simulados de eventos, sugestões, recorte, áudio, fallback de formato, voz direta, persistência e campeonatos aprovados.
+- O suporte a captura/recorte e o formato disponível dependem do navegador; validação de gravação e narração no celular real permanece pendente.
+
 ## Football Battle 0.9 — Spectacle — 2026-12-21
 - Apresentação vertical de confronto na contagem regressiva existente: marcadores e nomes dos clubes nos duelos e confrontos de quatro, grade com vinte participantes nos demais. Cenário de estádio com arquibancada e iluminação.
 - Identificação de eliminações por nome, troféu, celebração, nome completo do vencedor e vice. Botão Espetáculo ON/OFF mantém apresentação alternativa clássica. Sem ampliar o tempo de jogo ou da contagem regressiva.

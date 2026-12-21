@@ -89,3 +89,14 @@ node tests/spectacle.cjs
 Valida sequência de eventos do duelo, ausência de som final repetido, geração de quatro efeitos de áudio com valores finitos e sem consumir aleatoriedade da física, retorno ao som clássico quando Espetáculo está desligado. Simula o MediaRecorder para confirmar roteamento ao destino de mixagem somente durante gravação com a opção de efeitos selecionada, liberação de sessão e gravação silenciosa sem trilha de áudio.
 
 Regressão: 250 batalhas livres, 170 disputas de campeonato, 125 duelos e testes de persistência (545 partidas principais), zero desempates por tempo, mesmos resultados da v0.8. Abertura de duelo, abertura de Mundial, arena e campeão renderizados em Canvas local. Pendente: reprodução dos efeitos e captura de voz/efeitos no navegador e aparelho reais.
+
+## Production Studio (v1.0)
+
+```sh
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+Testes de sugestões de melhores momentos, geração de título e descrição com resultado real, recorte por reprodução em mídia simulada, conservação da trilha de áudio, tratamento de navegador incompatível e limpeza de recursos. Teste do gravador valida preferência MP4 com fallback WebM, marcadores de eventos, voz direta e teste de microfone que não reinicia a partida.
+
+Regressão completa: 250 batalhas livres, 170 disputas de campeonato e 125 duelos (545 partidas), zero desempates por tempo; Legends e Spectacle também passaram. Teste da exportação real e do microfone depende do navegador/aparelho.
