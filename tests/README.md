@@ -34,3 +34,20 @@ A v0.4 publicada foi aberta em Chrome: seleção da Fortaleza, 20 clubes,
 contagem regressiva e controles de gravação estavam disponíveis.
 As três fases da Insanity e a tela de campeão foram renderizadas em Canvas local na v0.5, incluindo efeitos de eliminação e vice-campeão.
 Pendente: teste de gravação com voz, HD e Full HD no celular real.
+
+## Tournament (v0.6)
+
+Execute também:
+
+```sh
+node tests/tournament.cjs
+```
+
+10 campeonatos de 4 clubes e 10 de 20 clubes com sementes fixas e arenas aleatórias: 170 disputas. Valida sorteio sem duplicatas, reinício sem avançar, classificação, cruzamentos, progressão, campeão/vice, pontuação única, início de novo torneio e retorno à batalha livre.
+
+| Clubes | Campeonatos | Disputas | Mínimo | Máximo | Desempates por tempo |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 10 | 60 | 45,47 s | 55,01 s | 0 |
+| 20 | 10 | 110 | 45,23 s | 55,58 s | 0 |
+
+A regressão das 250 batalhas livres manteve os resultados da v0.5. As telas de grupo, semifinal e campeão foram renderizadas e conferidas em Canvas local.

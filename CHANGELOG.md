@@ -1,5 +1,13 @@
 # Histórico
 
+## Football Battle 0.6 — Tournament — 2026-12-21
+- Modo Campeonato independente da batalha livre, nas cinco arenas disponíveis.
+- Quatro clubes: três baterias de classificação, semifinais 1º × 4º e 2º × 3º, e grande final (6 disputas). Vinte clubes: quatro grupos sorteados de cinco, dois classificados por grupo, quartas, semifinais e final (11 disputas).
+- Pontuação por colocação 5/3/2/1/0; desempate na classificação por vitórias e posição na última bateria.
+- Tabela e confrontos expansíveis no painel; etapa, classificação, vencedor e campeão do torneio incluídos no canvas vertical. Cada disputa pode ser gravada individualmente com o gravador original.
+- 250 batalhas livres de regressão e 20 campeonatos completos (170 disputas), todos encerrados sem desempate por tempo. Disputas de campeonato: 45,23 a 55,58 s.
+- Renderização local conferida. Classificação permanece na sessão atual (não restaura após recarregar); gravação com voz em celular real pendente.
+
 ## Football Battle 0.5 — Arena Insanity — 2026-12-21
 - Quinta arena opcional: engrenagens orbitais, prensas com deslocamento lateral e rotores contrarrotativos em fases sucessivas, com colisões físicas e transições graduais.
 - Rastros das bolinhas, partículas em eliminações e tela de vitória animada com vice-campeão e duração. Tudo desenhado no canvas gravável, sem serviços externos.
