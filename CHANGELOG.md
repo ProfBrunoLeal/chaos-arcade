@@ -1,5 +1,10 @@
 # Histórico
 
+## Marble Wars 0.8 — Marble Legends — 2026-12-21
+- Checkpoints locais independentes dos campeonatos de 20 clubes e 40 bolinhas: sorteio, bateria atual, resultados, tempos e pódio restaurados, inclusive ao alternar formatos e recarregar. Bateria interrompida recomeça; última seleção de modo/pista é restaurada. Recomeço explícito do campeonato mantém histórico anterior.
+- Ranking por formato com títulos, vices, presenças em finais e vitórias em corridas de campeonatos concluídos; galeria cronológica com campeão, vice, data e pista da final. Registro único por campeonato; dados validados antes de restaurar. Armazenamento bloqueado, inválido ou sem espaço mantém jogo funcional e alerta o usuário, sem sobrescrever dados ilegíveis.
+- Mantidas todas as pistas, corridas livres, humor roteirizado e gravador. Regressão: 180 corridas livres e 24 campeonatos completos (168 corridas), mesmos resultados da v0.7. Testes de recarga, alternância, pódio, ranking, histórico, duplicação, reinício e falhas de armazenamento em DOM simulado aprovados. Dados ficam no navegador, sem sincronização; gravação real e voz no celular pendentes.
+
 ## Marble Wars 0.7 — Marble Championship — 2026-12-21
 - Dois campeonatos eliminatórios independentes: 20 clubes (4 baterias de 5, dois classificados por bateria, 2 semifinais de 4, final de 4) e 40 bolinhas (4 baterias de 10, quatro classificados por bateria, 2 semifinais de 8, final de 8). Sorteio inicial, cruzamentos alternados por posição de chegada e campeão determinado na final.
 - Painel expansível de chaveamento, identificação da etapa no canvas vertical, vagas, classificados e campeão/vice. Largada manual e gravação separada de cada bateria; após o resultado, o botão inicia a próxima etapa. Reinício antes do resultado não avança a competição.

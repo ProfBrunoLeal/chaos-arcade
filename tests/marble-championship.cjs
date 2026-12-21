@@ -7,7 +7,7 @@ for(const kind of ['cup20','cup40']){
  const times=[],champions=new Set();
  for(let seed0=1;seed0<=12;seed0++){
   let seed=seed0;Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-  mode.value='fair';reset(false);mode.value=kind;courseChoice.value='random';reset(false);
+  mode.value='fair';reset(false);delete savedCups[kind];mode.value=kind;courseChoice.value='random';reset(false);
   const t=tournament,total=kind==='cup40'?40:20,groupSize=total/4,q=total===40?4:2;
   assert.equal(t.heats.length,4);assert.equal(new Set(t.heats.flatMap(h=>h.roster.map(a=>a[0]))).size,total);
   assert(t.heats.every(h=>h.roster.length===groupSize));

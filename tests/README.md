@@ -131,3 +131,15 @@ node tests/recorder-production.cjs
 | 40 | 84 | 34,72 s | 48,55 s | 10 |
 
 Sem contagem regressiva. Todos cruzaram a meta. Prévia de início, classificação e grande final inspecionada em Canvas local. Progresso do campeonato não persiste ao recarregar. Teste real de gravação e voz pendente.
+
+## Marble Legends (v0.8)
+
+```sh
+node tests/marble-legends.cjs
+node tests/marble-championship.cjs
+node tests/marble-wars.cjs
+```
+
+Simula localStorage entre sessões, verifica retomada de bateria interrompida (recomeça), restauração do resultado e tempos de uma bateria concluída e do pódio final, troca entre os dois formatos e corrida livre, ranking separado por formato, títulos únicos, histórico cronológico, novo campeonato sem apagar histórico, dados corrompidos preservados e armazenamento bloqueado ou sem espaço.
+
+Regressão: 180 corridas livres e 168 corridas de campeonato aprovadas, mesmas durações da v0.7; Production Studio e Recorder também aprovados. Os dados ficam no navegador, não são sincronizados. Validação real no dispositivo, inclusive gravação de voz, permanece pendente.
