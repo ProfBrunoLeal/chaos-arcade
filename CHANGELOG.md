@@ -1,5 +1,8 @@
 # Histórico
 
+## Production Studio 1.0 — ajuste de recorte — 2026-12-21
+- Teste real em Chrome confirmou gravação silenciosa, prévia, link de vídeo completo e painel de publicação. Ajuste do recorte para considerar duração real da mídia e aceitar o fim natural de WebM, que pode divergir da duração de relógio.
+
 ## Football Battle 1.0 — Production Studio — 2026-12-21
 - Painel pós-gravação com vídeo completo preservado, sugestões de melhores momentos (abertura, sequência de eliminações e final), navegação por trechos e alternativa de recorte local por reprodução usando captureStream/MediaRecorder quando suportados. O recorte é um novo vídeo WebM ou MP4, não transcodificação garantida.
 - Título e descrição de publicação com nomes e resultado real, fase e arena; botões de cópia. Nada é publicado automaticamente.

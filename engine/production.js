@@ -36,6 +36,10 @@ async function cut(video,clip,source,report){
  const previous=video.currentTime;let stream,rec,clock,timeout,stop,oldControls=video.controls;
  try{
   video.pause();video.controls=false;if(video.readyState!==undefined&&video.readyState<1)await waitEvent(video,'loadedmetadata');
+  // MediaRecorder WebM may report Infinity until playback ends. When a finite media
+  // duration is available, prefer it to the wall-clock duration of the recording.
+  if(Number.isFinite(video.duration)&&video.duration>0)clip={...clip,start:Math.min(clip.start,Math.max(0,video.duration-.25)),end:Math.min(clip.end,video.duration)};
+  if(clip.end<=clip.start)throw Error('O trecho não está disponível neste vídeo.');
   if(Math.abs(video.currentTime-clip.start)>.05){const seek=waitEvent(video,'seeked');video.currentTime=clip.start;await seek}
   // Playback must start from the user's click; capture the actual media tracks, including narration.
   stream=capture.call(video);
@@ -54,7 +58,7 @@ async function cut(video,clip,source,report){
   clock=setInterval(()=>{report(Math.max(0,Math.min(100,Math.round((video.currentTime-clip.start)/(clip.end-clip.start)*100))));if(video.currentTime>=clip.end||video.ended)stop()},70);
   timeout=setTimeout(()=>{stop()},Math.max(5000,(clip.end-clip.start+8)*1000));
   const blob=await result;
-  if(video.currentTime<clip.end-.4)throw Error('O vídeo não avançou até o final do trecho. Tente novamente ou use o arquivo original.');
+  if(video.currentTime<clip.end-.4&&!(video.ended&&video.currentTime>clip.start+.25))throw Error('O vídeo não avançou até o final do trecho. Tente novamente ou use o arquivo original.');
   return blob;
  }finally{clearInterval(clock);clearTimeout(timeout);if(rec?.state==='recording')rec.stop();video.pause();stream?.getTracks().forEach(t=>t.stop());video.controls=oldControls;try{video.currentTime=previous}catch(e){}}
 }

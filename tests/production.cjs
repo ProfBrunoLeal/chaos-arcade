@@ -25,6 +25,7 @@ function videoFixture(withAudio){
 (async()=>{
  const video=videoFixture(true),blob=await studio.cut(video,{start:5,end:7},{type:'video/webm',audioCount:1},()=>{});
  assert(blob.size>0);assert.equal(recordings[0].stream.getAudioTracks().length,1);assert(video.tracks.every(t=>t.stopped));assert.equal(video.controls,true);assert.equal(video.currentTime,0);
+ const finite=videoFixture(false);finite.duration=1.4;const short=await studio.cut(finite,{start:0,end:3},{type:'video/webm',audioCount:0},()=>{});assert(short.size>0);
  const silent=videoFixture(false);
  await assert.rejects(()=>studio.cut(silent,{start:2,end:4},{type:'video/webm',audioCount:1},()=>{}),/trilha de áudio/);assert(silent.tracks.every(t=>t.stopped));
  await assert.rejects(()=>studio.cut({},{start:0,end:2},{},()=>{}),/não permite recortar/);
