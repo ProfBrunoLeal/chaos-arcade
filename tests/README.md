@@ -109,3 +109,7 @@ node tests/production.cjs
 ```
 
 135 corridas (15 sementes por pista e quantidade), verificando todos os participantes na chegada, classificação sem duplicatas, valores físicos finitos, duração máxima de 68 s e primeira chegada após 14 s. Resultado: 100% concluídas, 33,0–59,4 s de duração total de jogo, sem contagem regressiva. Validados também modo humorístico roteirizado, largada manual, sugestões de melhores momentos das chegadas e metadados de publicação. A gravação no navegador real ainda precisa ser testada para este jogo.
+
+## Marble Wars (v0.6)
+
+O mesmo teste agora abrange as quatro pistas (180 corridas, 45 na Fábrica do Caos) e verifica deslocamento, velocidades finitas e contato físico dos quatro tipos novos de mecanismos. As 135 corridas anteriores mantiveram os resultados. Na Fábrica do Caos, o tempo total de jogo foi de 34,9–46,6 s com 4, 37,6–45,1 s com 20 e 38,1–45,3 s com 40 bolinhas. Todas as bolinhas chegaram à meta. Apresentação das três zonas e pódio conferidos em Canvas local. Gravação no navegador e voz no celular ainda não testadas nesta versão.

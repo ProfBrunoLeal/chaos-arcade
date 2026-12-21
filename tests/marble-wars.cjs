@@ -3,6 +3,9 @@ const script=fs.readFileSync(path.join(__dirname,'../games/marble-wars/index.htm
 const controls={'#c':{getContext:()=>({})},'#mode':{value:'fair'},'#course':{value:'gears'}};const events=[];
 const results=new Function('document','window','requestAnimationFrame',script+`
 const results=[];
+const mechanisms=buildMachines('factory');
+if(!['ramp','piston','trap','rotor'].every(type=>mechanisms.some(m=>m.type===type)))throw Error('missing mechanism');
+for(const m of mechanisms){updateMachine(m,0,1,0);const x=m.x2,y=m.y2;updateMachine(m,.5,1,.5);if(![m.x1,m.x2,m.y1,m.y2,m.vx1,m.vx2,m.vy1,m.vy2].every(Number.isFinite)||Math.hypot(m.x2-x,m.y2-y)<.001)throw Error('mechanism not moving');const b={x:(m.x1+m.x2)/2,y:(m.y1+m.y2)/2-1,vx:0,vy:120};machineBounce(b,m);if(![b.x,b.y,b.vx,b.vy].every(Number.isFinite)||Math.hypot(b.x-(m.x1+m.x2)/2,b.y-((m.y1+m.y2)/2-1))<.01)throw Error('no physical contact')}
 for(const kind of Object.keys(courseNames))for(const m of ['fair','national','massive']){
  const times=[],firsts=[],winners=new Set();let seed;
  for(let i=1;i<=15;i++){
@@ -20,4 +23,4 @@ if(finish[0].a[0]!=='BOT'||finish[1].a[0]!=='FLA'||!script)throw Error('Humor mo
 mode.value='massive';reset(false);step(1);if(clock!==0||active||balls.length!==40)throw Error('Ready state mismatch');
 return results;
 `)({querySelector:s=>controls[s]??={}}, {chaosRecorderMark:(e,d)=>events.push({e,d})},()=>{});
-assert.equal(results.length,9);assert(events.some(e=>e.e==='champion'));console.table(results);console.log('135 races plus scripted race passed.');
+assert.equal(results.length,12);assert(events.some(e=>e.e==='champion'));console.table(results);console.log('180 races plus scripted race passed.');

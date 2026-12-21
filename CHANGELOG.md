@@ -1,5 +1,10 @@
 # Histórico
 
+## Marble Wars 0.6 — Chaos Factory — 2026-12-21
+- Quarta pista, Fábrica do Caos, em três zonas: rampas basculantes, pistões extensíveis, alçapões articulados e rotores. Os mecanismos são obstáculos físicos com colisões por cápsula e velocidade dos pontos de contato, não apenas animações decorativas.
+- Mantidos os modos de 4, 20 e 40 participantes, seleção aleatória, humor roteirizado e Production Studio.
+- 180 corridas físicas simuladas (45 na nova pista), todos os participantes chegaram; a Fábrica do Caos durou 34,9–46,6 s com 4, 37,6–45,1 s com 20 e 38,1–45,3 s com 40 bolinhas, sem a contagem regressiva. Testados movimento e colisões de cada mecanismo, e prévia das três zonas no Canvas. Gravação real e voz no aparelho continuam pendentes (Chromium local indisponível).
+
 ## Marble Wars 0.5 — Gravity Rush — 2026-12-21
 - Corridas de 4 e 20 clubes e novo modo de 40 bolinhas numeradas, com três pistas (Engrenagens, Pinball e Labirinto móvel), escolha aleatória, obstáculos móveis e percurso ampliado. Modo de humor Botafogo/Flamengo separado e explicitamente roteirizado.
 - Largada manual com contagem regressiva, câmera vertical, classificação ao vivo, rastros, progresso e pódio com tempos reais.
