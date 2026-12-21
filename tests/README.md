@@ -143,3 +143,23 @@ node tests/marble-wars.cjs
 Simula localStorage entre sessões, verifica retomada de bateria interrompida (recomeça), restauração do resultado e tempos de uma bateria concluída e do pódio final, troca entre os dois formatos e corrida livre, ranking separado por formato, títulos únicos, histórico cronológico, novo campeonato sem apagar histórico, dados corrompidos preservados e armazenamento bloqueado ou sem espaço.
 
 Regressão: 180 corridas livres e 168 corridas de campeonato aprovadas, mesmas durações da v0.7; Production Studio e Recorder também aprovados. Os dados ficam no navegador, não são sincronizados. Validação real no dispositivo, inclusive gravação de voz, permanece pendente.
+
+## Marble World (v0.9)
+
+```sh
+node tests/marble-world.cjs
+node tests/marble-legends.cjs
+node tests/marble-championship.cjs
+node tests/marble-wars.cjs
+```
+
+80 corridas internacionais livres (40 por catálogo, dez sementes por pista), 16 campeonatos completos (oito por formato, 240 corridas); verificação de 32 participantes únicos, classificação entre grupos/ quartas/semifinais/final, campeão, persistência e metadados de publicação.
+
+| Formato | Corridas | Mínimo | Máximo |
+|---|---:|---:|---:|
+| Clubes do mundo – livre | 40 | 34,49 s | 50,47 s |
+| Seleções – livre | 40 | 34,49 s | 50,47 s |
+| Mundial de clubes | 120 | 34,33 s | 59,98 s |
+| Copa do Mundo | 120 | 35,30 s | 59,98 s |
+
+Sem contagem regressiva. 348 corridas de regressão anteriores mantiveram os resultados; 668 corridas principais testadas ao todo. Teste manual em DOM simulado com dados gerados pelo código v0.8 verificou identidade dos checkpoints e histórico após carregar a v0.9 e iniciar o Mundial. Prévia em Canvas local inspecionada. Listas e competição são próprias do jogo, não oficiais. Gravação e voz no aparelho permanecem pendentes.

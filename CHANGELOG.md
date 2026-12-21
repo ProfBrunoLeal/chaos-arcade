@@ -1,5 +1,11 @@
 # Histórico
 
+## Marble Wars 0.9 — Marble World — 2026-12-21
+- Catálogos temáticos de 32 clubes internacionais (incluindo Botafogo, Flamengo, Palmeiras e Fluminense) e 32 seleções nacionais, com marcadores de cores originais e corridas livres de 32 participantes. Listas próprias do jogo, não oficiais.
+- Mundial de clubes e Copa do Mundo originais: oito grupos de quatro, quatro quartas de final, duas semifinais e grande final de quatro participantes; dois classificados por bateria antes da final. 15 corridas por torneio.
+- Checkpoints, rankings, galeria e metadados de produção separados por formato. Estrutura de dados v1 preservada e teste de migração com checkpoints e histórico realmente gerados pela v0.8 aprovado sem alterações.
+- 80 novas corridas livres e 16 campeonatos mundiais completos (240 corridas), todos os participantes chegaram; 180 corridas livres e 168 de campeonato anteriores mantiveram os resultados. Prévia da corrida de seleções, grupo e campeão em Canvas conferida. Gravação real e voz no celular pendentes.
+
 ## Marble Wars 0.8 — Marble Legends — 2026-12-21
 - Checkpoints locais independentes dos campeonatos de 20 clubes e 40 bolinhas: sorteio, bateria atual, resultados, tempos e pódio restaurados, inclusive ao alternar formatos e recarregar. Bateria interrompida recomeça; última seleção de modo/pista é restaurada. Recomeço explícito do campeonato mantém histórico anterior.
 - Ranking por formato com títulos, vices, presenças em finais e vitórias em corridas de campeonatos concluídos; galeria cronológica com campeão, vice, data e pista da final. Registro único por campeonato; dados validados antes de restaurar. Armazenamento bloqueado, inválido ou sem espaço mantém jogo funcional e alerta o usuário, sem sobrescrever dados ilegíveis.

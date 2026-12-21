@@ -7,10 +7,10 @@
 *{box-sizing:border-box}body{margin:0;background:#101019;color:#fff;font:16px system-ui;text-align:center}canvas{display:block;width:min(100%,405px);height:auto;margin:auto;background:#17243a}button,select{padding:10px;margin:4px;border-radius:8px;border:0;font-weight:600}a{color:#b49aff}body.clean #controls{display:none}#controls p{font-size:13px;color:#cbd5e1;margin:8px auto;max-width:600px}#capture-status{display:block}h2{margin:10px 0}#cup-panel{max-width:560px;margin:8px auto;text-align:left;padding:12px;background:#182235;border:1px solid #34465b;border-radius:10px}#cup-panel summary{color:#facc15;font-weight:700;cursor:pointer}#cup-bracket{white-space:pre-line;font-size:13px;line-height:1.6;margin-top:8px;color:#cbd5e1}#legends{max-width:560px;margin:8px auto;text-align:left;padding:12px;background:#182235;border:1px solid #34465b;border-radius:10px}#legends summary{color:#facc15;font-weight:700;cursor:pointer}#rank-list,#hall-list{white-space:pre-line;font-size:13px;line-height:1.65;color:#cbd5e1}#rank-list,#hall-list{max-height:300px;overflow:auto}#legend-storage{font-size:12px;color:#94a3b8}#cup-new{font-size:12px}
 </style>
 </head><body>
-<div id="controls"><a href="../../">← Chaos Arcade</a><h2>MARBLE WARS · v0.8 — Marble Legends</h2>
-<select id="mode" aria-label="Participantes"><option value="fair">Clássico Carioca • 4 clubes</option><option value="national">Brasil • 20 clubes</option><option value="massive">Maratona • 40 bolinhas</option><option value="cup20">Campeonato • 20 clubes</option><option value="cup40">Campeonato • 40 bolinhas</option><option value="script">Humor roteirizado • Botafogo / Flamengo</option></select>
+<div id="controls"><a href="../../">← Chaos Arcade</a><h2>MARBLE WARS · v0.9 — Marble World</h2>
+<select id="mode" aria-label="Participantes"><option value="fair">Clássico Carioca • 4 clubes</option><option value="national">Brasil • 20 clubes</option><option value="massive">Maratona • 40 bolinhas</option><option value="worldclubs">Clubes do mundo • 32 clubes</option><option value="nations">Seleções • 32 países</option><option value="clubworld">Mundial de clubes • 32 clubes</option><option value="worldcup">Copa do Mundo • 32 seleções</option><option value="cup20">Campeonato • 20 clubes</option><option value="cup40">Campeonato • 40 bolinhas</option><option value="script">Humor roteirizado • Botafogo / Flamengo</option></select>
 <select id="course" aria-label="Pista"><option value="gears">Engrenagens</option><option value="pinball">Pinball</option><option value="maze">Labirinto móvel</option><option value="factory">Fábrica do Caos</option><option value="random">Aleatória</option></select>
-<button id="start">Nova corrida</button><button id="capture">Gravar partida</button><button id="audio">Som: OFF</button><button id="clean">Ocultar menus</button><p>Toque na pista para mostrar os menus. O modo humor tem resultado predeterminado; os demais usam física.</p><details id="cup-panel" hidden><summary id="cup-summary">Campeonato</summary><div id="cup-bracket"></div><button id="cup-new">Recomeçar campeonato</button></details><details id="legends"><summary>🏆 Marble Legends · Histórico e ranking</summary><p id="legend-storage" role="status"></p><select id="rank-mode" aria-label="Filtrar ranking"><option value="cup20">20 clubes</option><option value="cup40">40 bolinhas</option></select><h3>Ranking de títulos</h3><div id="rank-list"></div><h3>Galeria dos campeões</h3><div id="hall-list"></div></details><div id="capture-status" aria-live="polite"></div></div>
+<button id="start">Nova corrida</button><button id="capture">Gravar partida</button><button id="audio">Som: OFF</button><button id="clean">Ocultar menus</button><p>Toque na pista para mostrar os menus. O modo humor tem resultado predeterminado; os demais usam física. As listas internacionais e o formato da Copa são próprios do jogo.</p><details id="cup-panel" hidden><summary id="cup-summary">Campeonato</summary><div id="cup-bracket"></div><button id="cup-new">Recomeçar campeonato</button></details><details id="legends"><summary>🏆 Marble Legends · Histórico e ranking</summary><p id="legend-storage" role="status"></p><select id="rank-mode" aria-label="Filtrar ranking"><option value="cup20">20 clubes</option><option value="cup40">40 bolinhas</option><option value="clubworld">Mundial de clubes</option><option value="worldcup">Copa do Mundo</option></select><h3>Ranking de títulos</h3><div id="rank-list"></div><h3>Galeria dos campeões</h3><div id="hall-list"></div></details><div id="capture-status" aria-live="polite"></div></div>
 <canvas id="c" width="405" height="720" aria-label="Corrida de Marble Wars"></canvas>
 <script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),mode=document.querySelector('#mode'),courseChoice=document.querySelector('#course');
@@ -20,6 +20,17 @@ const courseNames={gears:'Engrenagens',pinball:'Pinball',maze:'Labirinto móvel'
 const teams=[['BOT','Botafogo','#171717','#fff'],['FLA','Flamengo','#c51b30','#111'],['VAS','Vasco','#161616','#fff'],['FLU','Fluminense','#741d39','#18794b'],['COR','Corinthians','#222','#fff'],['PAL','Palmeiras','#087b42','#fff'],['SAO','São Paulo','#eee','#d22'],['SAN','Santos','#eee','#222'],['GRE','Grêmio','#42a5df','#111'],['INT','Internacional','#d22','#fff'],['CAM','Atlético-MG','#222','#eee'],['CRU','Cruzeiro','#1859ba','#fff'],['BAH','Bahia','#2265cc','#e33'],['VIT','Vitória','#b22','#111'],['FOR','Fortaleza','#2348a4','#e33'],['CEA','Ceará','#222','#eee'],['CAP','Athletico-PR','#b22','#111'],['CFC','Coritiba','#187b42','#fff'],['GOI','Goiás','#168744','#fff'],['SPO','Sport','#b22','#f4c542']];
 const colors=['#ff5b62','#22c55e','#4aa3ff','#facc15','#a78bfa','#fb923c','#06b6d4','#ec4899','#94a3b8','#84cc16'];
 const numbered=Array.from({length:40},(_,i)=>[String(i+1).padStart(2,'0'),'Bolinha '+String(i+1).padStart(2,'0'),colors[i%colors.length],i<20?'#fff':'#152032']);
+// Original color markers; the rosters are curated for this game, not official tournament lists.
+const worldClubs=[
+ ['RMA','Real Madrid','#f5f5f5','#d4af37'],['BAR','Barcelona','#a50044','#004d98'],['ATM','Atlético de Madrid','#d71920','#ffffff'],['BAY','Bayern de Munique','#dc052d','#ffffff'],['BVB','Borussia Dortmund','#fdeb00','#151515'],['PSG','Paris Saint-Germain','#133670','#e33'],['MAR','Olympique de Marseille','#55bfe4','#ffffff'],['IMI','Inter de Milão','#1246a0','#131313'],['MIL','Milan','#dc1d2e','#111111'],['JUV','Juventus','#202020','#ffffff'],['NAP','Napoli','#38a0df','#ffffff'],['LIV','Liverpool','#c8102e','#ffffff'],['MCI','Manchester City','#6cabdd','#ffffff'],['MUN','Manchester United','#da291c','#f5c518'],['ARS','Arsenal','#ef233c','#ffffff'],['CHE','Chelsea','#034694','#ffffff'],['BEN','Benfica','#db2228','#ffffff'],['POR','Porto','#175db7','#ffffff'],['SCP','Sporting','#008752','#ffffff'],['AJA','Ajax','#d2122e','#ffffff'],['BOC','Boca Juniors','#072b81','#ffcb05'],['RIV','River Plate','#f8fafc','#df253a'],['RAC','Racing','#70bcde','#ffffff'],['PEN','Peñarol','#f6d21d','#111111'],['NAC','Nacional','#ffffff','#1c3e83'],['FLA','Flamengo','#c51b30','#111111'],['BOT','Botafogo','#171717','#ffffff'],['PAL','Palmeiras','#087b42','#ffffff'],['FLU','Fluminense','#741d39','#18794b'],['AME','América-MEX','#f8d61b','#153a8a'],['AHL','Al Ahly','#c8102e','#ffffff'],['HIL','Al Hilal','#1258df','#ffffff']
+];
+const nations=[
+ ['BRA','Brasil','#ffdf00','#009b3a'],['ARG','Argentina','#75aadb','#ffffff'],['URU','Uruguai','#6cb4ee','#ffffff'],['COL','Colômbia','#fcd116','#003893'],['ECU','Equador','#ffdd00','#034694'],['CHI','Chile','#d52b1e','#ffffff'],['PAR','Paraguai','#d52b1e','#ffffff'],['PER','Peru','#db2632','#ffffff'],
+ ['FRA','França','#183e97','#ec2633'],['GER','Alemanha','#242424','#ffcc00'],['ESP','Espanha','#c60b1e','#ffc400'],['POR','Portugal','#d92932','#046a38'],['ENG','Inglaterra','#ffffff','#ce1126'],['ITA','Itália','#1684cc','#ffffff'],['NED','Países Baixos','#f97316','#ffffff'],['BEL','Bélgica','#151515','#fae042'],['CRO','Croácia','#e3342f','#ffffff'],['SUI','Suíça','#d52b1e','#ffffff'],['DEN','Dinamarca','#c60c30','#ffffff'],['POL','Polônia','#ffffff','#dc143c'],
+ ['USA','Estados Unidos','#183675','#dc3545'],['MEX','México','#006847','#ffffff'],['CAN','Canadá','#d80621','#ffffff'],['CRC','Costa Rica','#173b80','#ffffff'],['JPN','Japão','#ffffff','#bc002d'],['KOR','Coreia do Sul','#ffffff','#d62838'],['AUS','Austrália','#ffcd00','#00843d'],['KSA','Arábia Saudita','#006c35','#ffffff'],['MAR','Marrocos','#c1272d','#006233'],['SEN','Senegal','#00853f','#fdef42'],['EGY','Egito','#ce1126','#ffffff'],['NGA','Nigéria','#008753','#ffffff']
+];
+const modeLabels={cup20:'20 clubes',cup40:'40 bolinhas',clubworld:'Mundial de clubes',worldcup:'Copa do Mundo'};
+const worldModes=['clubworld','worldcup'];
 const sectionNames={gears:['ENGRENAGENS','ENGRENAGENS MÓVEIS','CORREDOR DE ROTORES'],pinball:['PINBALL','BUMPERS OSCILANTES','ZONA DE IMPULSO'],maze:['LABIRINTO','PORTAS OSCILANTES','CORREDORES FINAIS'],factory:['RAMPAS BASCULANTES','PISTÕES','ALÇAPÕES E ROTORES']};
 const stage=()=>Math.min(2,Math.floor(Math.max(0,Math.min(H-1,leaderY()))/(H/3)));
 function buildTrack(kind){
@@ -96,33 +107,39 @@ function badge(x,y,r,a){g.save();g.translate(x,y);const primary=a[2],secondary=a
 let sound=null;
 function beep(freq=440){window.chaosRecorderTone?.(freq);if(!sound)return;try{let o=sound.createOscillator(),v=sound.createGain();o.frequency.value=freq;v.gain.setValueAtTime(.035,sound.currentTime);v.gain.exponentialRampToValueAtTime(.001,sound.currentTime+.12);o.connect(v);v.connect(sound.destination);o.start();o.stop(sound.currentTime+.13)}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const LEGEND_KEY='chaos-marble-legends-v1',cupModes=['cup20','cup40'],validModes=['fair','national','massive','cup20','cup40','script'];
+const LEGEND_KEY='chaos-marble-legends-v1',cupModes=['cup20','cup40','clubworld','worldcup'],validModes=['fair','national','massive','worldclubs','nations',...cupModes,'script'];
 const savedCups={};let cupHistory=[],storageIssue='',serial=0;
 function cupID(){let id;do{id=Date.now().toString(36)+'-'+(++serial).toString(36)}while(cupHistory.some(t=>t.id===id)||Object.values(savedCups).some(t=>t.id===id));return id}
-function canonical(m){return m==='cup40'?numbered:teams}
+function canonical(m){return m==='cup40'?numbered:m==='clubworld'||m==='worldclubs'?worldClubs:m==='worldcup'||m==='nations'?nations:teams}
+function formatRounds(m){
+ if(worldModes.includes(m))return [{count:8,size:4,q:2,name:'GRUPO'},{count:4,size:4,q:2,name:'QUARTAS'},{count:2,size:4,q:2,name:'SEMIFINAL'},{count:1,size:4,q:0,name:'GRANDE FINAL'}];
+ const q=m==='cup40'?4:2;return [{count:4,size:canonical(m).length/4,q,name:'BATERIA'},{count:2,size:q*2,q,name:'SEMIFINAL'},{count:1,size:q*2,q:0,name:'GRANDE FINAL'}];
+}
+const totalHeats=m=>formatRounds(m).reduce((sum,r)=>sum+r.count,0);
+function stageAt(m,i){let start=0;for(const spec of formatRounds(m)){if(i<start+spec.count){const j=i-start,label=spec.count===1?spec.name:spec.name+' '+((spec.name==='BATERIA'||spec.name==='GRUPO')?'ABCDEFGH'[j]:j+1);return {spec,start,j,label}}start+=spec.count}throw Error('Etapa inválida')}
+function distribute(heats,nextCount,q){const groups=Array.from({length:nextCount},()=>[]);for(let i=0;i<heats.length;i++)for(let j=0;j<q;j++)groups[(i+j)%nextCount].push(heats[i].result[j]);return groups}
+
 function packCup(t){return {id:t.id,mode:t.mode,index:t.index,completedAt:t.completedAt||null,heats:t.heats.map(h=>({roster:h.roster.map(a=>a[0]),result:h.result?.map(a=>a[0])||null,times:h.times||null,course:h.course||null}))}}
 function unpackCup(raw,m){
- const roster=canonical(m),q=m==='cup40'?4:2,size=roster.length/4,map=new Map(roster.map(a=>[a[0],a]));
+ const roster=canonical(m),rounds=formatRounds(m),total=totalHeats(m),map=new Map(roster.map(a=>[a[0],a]));
  const fail=()=>{throw Error('Campeonato inválido')},codes=a=>a.map(x=>x[0]),sorted=a=>a.slice().sort().join('|');
- if(!raw||raw.mode!==m||typeof raw.id!=='string'||!raw.id||!Number.isInteger(raw.index)||raw.index<0||raw.index>6||!Array.isArray(raw.heats)||![4,6,7].includes(raw.heats.length)||raw.index>=raw.heats.length)fail();
+ if(!raw||raw.mode!==m||typeof raw.id!=='string'||!raw.id||!Number.isInteger(raw.index)||raw.index<0||raw.index>=total||!Array.isArray(raw.heats)||raw.heats.length>total||raw.index>=raw.heats.length)fail();
  const heats=raw.heats.map((h,i)=>{
-  const n=i<4?size:q*2,qualify=i===6?0:q,label=i<4?'BATERIA '+('ABCD'[i]):i<6?'SEMIFINAL '+(i-3):'GRANDE FINAL';
+  const {spec,label}=stageAt(m,i),n=spec.size;
   if(!h||!Array.isArray(h.roster)||h.roster.length!==n||new Set(h.roster).size!==n||!h.roster.every(x=>map.has(x)))fail();
   if(i<raw.index&&!h.result||i>raw.index&&h.result)fail();
   if(h.result){if(!Array.isArray(h.result)||sorted(h.result)!==sorted(h.roster)||!Array.isArray(h.times)||h.times.length!==n||h.times.some((v,j)=>!Number.isFinite(v)||v<0||(j&&v<h.times[j-1]))||!courseNames[h.course])fail()}
-  return {label,qualify,roster:h.roster.map(x=>map.get(x)),result:h.result?h.result.map(x=>map.get(x)):null,times:h.result?h.times.slice():null,course:h.result?h.course:null};
+  return {label,qualify:spec.q,roster:h.roster.map(x=>map.get(x)),result:h.result?h.result.map(x=>map.get(x)):null,times:h.result?h.times.slice():null,course:h.result?h.course:null};
  });
- if(sorted(heats.slice(0,4).flatMap(h=>codes(h.roster)))!==sorted(codes(roster)))fail();
- const groupDone=heats.slice(0,4).every(h=>h.result),semiDone=heats.length>=6&&heats.slice(4,6).every(h=>h.result);
- if(heats.length!==(semiDone?7:groupDone?6:4))fail();
- if(groupDone){
-  const semis=[[],[]];for(let i=0;i<4;i++)for(let j=0;j<q;j++)semis[(i+j)%2].push(heats[i].result[j][0]);
-  if(semis.some((a,j)=>sorted(a)!==sorted(codes(heats[j+4].roster))))fail();
+ if(sorted(heats.slice(0,rounds[0].count).flatMap(h=>codes(h.roster)))!==sorted(codes(roster)))fail();
+ let start=0;
+ for(let ri=0;ri<rounds.length;ri++){const spec=rounds[ri],end=start+spec.count;if(heats.length<end)fail();const items=heats.slice(start,end);
+  if(!items.every(h=>h.result)||ri===rounds.length-1){if(heats.length!==end)fail();break}
+  const next=rounds[ri+1],groups=distribute(items,next.count,spec.q);if(heats.length<end+next.count||groups.some((a,j)=>sorted(codes(a))!==sorted(codes(heats[end+j].roster))))fail();start=end;
  }
- if(semiDone&&sorted(heats.slice(4,6).flatMap(h=>codes(h.result.slice(0,q))))!==sorted(codes(heats[6].roster)))fail();
- const champion=heats[6]?.result?.[0]||null;
+ const champion=heats.length===total?heats[total-1].result?.[0]||null:null;
  if(champion&&(!Number.isFinite(raw.completedAt)||raw.completedAt<=0)||!champion&&raw.completedAt)fail();
- return {id:raw.id,mode:m,q,index:raw.index,heats,champion,completedAt:raw.completedAt||null};
+ return {id:raw.id,mode:m,q:rounds[0].q,index:raw.index,heats,champion,completedAt:raw.completedAt||null};
 }
 function loadLegends(){
  try{
@@ -146,7 +163,7 @@ function saveLegends(){
 function ranking(m){
  const rows=canonical(m).map(a=>({a,titles:0,vice:0,finals:0,wins:0})),lookup=new Map(rows.map(r=>[r.a[0],r]));
  for(const t of cupHistory.filter(t=>t.mode===m)){
-  const f=t.heats[6].result;lookup.get(f[0][0]).titles++;lookup.get(f[1][0]).vice++;
+  const f=t.heats.at(-1).result;lookup.get(f[0][0]).titles++;lookup.get(f[1][0]).vice++;
   for(const a of f)lookup.get(a[0]).finals++;for(const h of t.heats)lookup.get(h.result[0][0]).wins++;
  }
  return rows.sort((a,b)=>b.titles-a.titles||b.vice-a.vice||b.finals-a.finals||b.wins-a.wins||a.a[1].localeCompare(b.a[1]));
@@ -155,7 +172,7 @@ function refreshLegends(){
  const selector=document.querySelector('#rank-mode'),m=cupModes.includes(selector.value)?selector.value:'cup20',history=cupHistory.filter(t=>t.mode===m),data=ranking(m);
  document.querySelector('#legend-storage').textContent=storageIssue||'Histórico salvo neste navegador · '+cupHistory.length+' campeonato(s) concluído(s).';
  document.querySelector('#rank-list').textContent=history.length?data.map((r,i)=>(i+1)+'º '+r.a[1]+' — '+r.titles+' título(s) · '+r.vice+' vice(s) · '+r.finals+' finais · '+r.wins+' vitórias').join('\n'):'Ainda não há campeonatos concluídos neste formato.';
- document.querySelector('#hall-list').textContent=history.length?history.slice().reverse().map(t=>new Date(t.completedAt).toLocaleDateString('pt-BR')+' · '+t.champion[1]+' 🏆 · Vice: '+t.heats[6].result[1][1]+' · '+courseNames[t.heats[6].course]).join('\n'):'Os campeões aparecerão aqui após a grande final.';
+ document.querySelector('#hall-list').textContent=history.length?history.slice().reverse().map(t=>new Date(t.completedAt).toLocaleDateString('pt-BR')+' · '+t.champion[1]+' 🏆 · Vice: '+t.heats.at(-1).result[1][1]+' · '+courseNames[t.heats.at(-1).course]).join('\n'):'Os campeões aparecerão aqui após a grande final.';
 }
 function recordCup(t){
  if(!cupHistory.some(h=>h.id===t.id))cupHistory.push(unpackCup(packCup(t),t.mode));
@@ -169,35 +186,33 @@ function restoreHeat(h){
 }
 const cupStage=()=>tournament?.heats[tournament.index]?.label||'';
 function newCup(m){
- const roster=shuffle((m==='cup40'?numbered:teams).slice()),size=roster.length/4,q=size===10?4:2;
- return {id:cupID(),mode:m,q,index:0,completedAt:null,heats:Array.from({length:4},(_,i)=>({label:'BATERIA '+('ABCD'[i]),roster:roster.slice(i*size,(i+1)*size),qualify:q,result:null})),champion:null};
+ const roster=shuffle(canonical(m).slice()),spec=formatRounds(m)[0];
+ return {id:cupID(),mode:m,q:spec.q,index:0,completedAt:null,heats:Array.from({length:spec.count},(_,i)=>({label:stageAt(m,i).label,roster:roster.slice(i*spec.size,(i+1)*spec.size),qualify:spec.q,result:null})),champion:null};
 }
 function refreshCup(){
  const panel=document.querySelector('#cup-panel'),start=document.querySelector('#start');
  panel.hidden=!tournament;
  if(!tournament){start.textContent='Nova corrida';return}
  const t=tournament,h=t.heats[t.index];
- document.querySelector('#cup-summary').textContent='Campeonato · '+(t.mode==='cup40'?'40 bolinhas':'20 clubes')+' · '+h.label+' ('+(t.index+1)+'/7)';
+ document.querySelector('#cup-summary').textContent='Campeonato · '+modeLabels[t.mode]+' · '+h.label+' ('+(t.index+1)+'/'+totalHeats(t.mode)+')';
  const row=(heat)=>heat.label+' — '+(heat.result?(heat.qualify?'Classificados: '+heat.result.slice(0,heat.qualify).map(a=>a[0]).join(', '):'Campeão: '+heat.result[0][1]+' · Vice: '+heat.result[1][1]):heat.roster.map(a=>a[0]).join(' · '));
- document.querySelector('#cup-bracket').textContent=t.heats.map(row).join('\n')+(t.heats.length===4?'\nSemifinais e final: aguardando classificação.':t.heats.length===6?'\nFinal: aguardando classificação.':'')+'\nCada '+(t.mode==='cup40'?'bolinha':'clube')+' avança pela posição real de chegada.';
+ document.querySelector('#cup-bracket').textContent=t.heats.map(row).join('\n')+(t.heats.length<totalHeats(t.mode)?'\nPróximas fases: aguardando classificação.':'')+'\nCada '+(t.mode==='cup40'?'bolinha':t.mode==='worldcup'?'seleção':'clube')+' avança pela posição real de chegada.';
  start.textContent=h.result?(t.champion?'Novo campeonato':'Avançar: '+(t.heats[t.index+1]?.label||'próxima bateria')):(active?'Reiniciar bateria':'Iniciar bateria');
 }
 function completeHeat(){
  if(!tournament)return;
  const t=tournament,h=t.heats[t.index];if(h.result)return;
  h.result=finish.map(b=>b.a);h.times=finish.map(b=>b.at);h.course=course;
- if(t.index===3){
-  const semis=[[],[]];
-  for(let group=0;group<4;group++)for(let rank=0;rank<t.q;rank++)semis[(group+rank)%2].push(t.heats[group].result[rank]);
-  for(let j=0;j<2;j++)t.heats.push({label:'SEMIFINAL '+(j+1),roster:semis[j],qualify:t.q,result:null});
- }else if(t.index===5){
-  const finalists=[...t.heats[4].result.slice(0,t.q),...t.heats[5].result.slice(0,t.q)];
-  t.heats.push({label:'GRANDE FINAL',roster:finalists,qualify:0,result:null});
- }else if(t.index===6){t.champion=h.result[0];t.completedAt=Date.now();recordCup(t)}
+ const {spec,start,j}=stageAt(t.mode,t.index),end=start+spec.count,rounds=formatRounds(t.mode);
+ if(t.index===totalHeats(t.mode)-1){t.champion=h.result[0];t.completedAt=Date.now();recordCup(t)}
+ else if(j===spec.count-1){
+  const next=stageAt(t.mode,end).spec,groups=distribute(t.heats.slice(start,end),next.count,spec.q);
+  groups.forEach((roster,k)=>t.heats.push({label:stageAt(t.mode,end+k).label,roster,qualify:next.q,result:null}));
+ }
  saveLegends();refreshCup();refreshLegends();
 }
 function reset(start=true){
- const m=mode.value||'fair',isCup=m==='cup20'||m==='cup40';script=m==='script';
+ const m=mode.value||'fair',isCup=cupModes.includes(m);script=m==='script';
  if(isCup){
   if(!tournament||tournament.mode!==m){
    tournament=savedCups[m]||newCup(m);savedCups[m]=tournament;
@@ -205,10 +220,10 @@ function reset(start=true){
   }
   if(tournament.heats[tournament.index].result){if(!start){saveLegends();refreshCup();refreshLegends();return}if(tournament.champion)tournament=savedCups[m]=newCup(m);else tournament.index++}
  }else tournament=null;
- let list=tournament?tournament.heats[tournament.index].roster.slice():m==='massive'?numbered.slice():teams.slice(0,m==='national'?20:4);if(!script)shuffle(list);
+ let list=tournament?tournament.heats[tournament.index].roster.slice():m==='massive'?numbered.slice():m==='worldclubs'?worldClubs.slice():m==='nations'?nations.slice():teams.slice(0,m==='national'?20:4);if(!script)shuffle(list);
  course=courseChoice.value==='random'?Object.keys(courseNames)[Math.floor(Math.random()*Object.keys(courseNames).length)]:(courseNames[courseChoice.value]?courseChoice.value:'gears');pegs=buildTrack(course);machines=buildMachines(course);for(const m of machines)updateMachine(m,0,1,0);
- const n=list.length,cols=n===40?8:n===20?5:tournament?Math.min(n,5):4,spacing=n===40?45:n===20||cols===5?76:90;
- R=n===40?8.5:n===20?11:tournament&&n>4?12:15;clock=0;cam=0;finish=[];ready=3;active=start;celebration=0;
+ const n=list.length,cols=n>=32?8:n===20?5:tournament?Math.min(n,5):4,spacing=n>=32?45:n===20||cols===5?76:90;
+ R=n>=32?8.5:n===20?11:tournament&&n>4?12:15;clock=0;cam=0;finish=[];ready=3;active=start;celebration=0;
  balls=list.map((a,i)=>({a,x:CX+(i%cols-(cols-1)/2)*spacing,y:45+Math.floor(i/cols)*27,vx:(Math.random()-.5)*45,vy:0,done:false,i,peak:0,stalled:0,at:null}));saveLegends();refreshCup();refreshLegends();
 }
 function leaderY(){let live=balls.filter(b=>!b.done);return live.length?Math.max(...live.map(b=>b.y)):H}
@@ -261,7 +276,7 @@ function draw(){
  for(let i=0;i<19;i++){g.fillStyle=i%2?'#fff':'#111';g.fillRect(LEFT+i*20,H,20,12)}
  for(const b of balls){if(b.done||b.y<cam-40||b.y>cam+580)continue;if(active&&ready<=0){g.strokeStyle=b.a[3];g.globalAlpha=.24;g.lineWidth=R*.6;g.beginPath();g.moveTo(b.x-b.vx*.07,b.y-b.vy*.07);g.lineTo(b.x,b.y);g.stroke();g.globalAlpha=1}badge(b.x,b.y,R,b.a)}
  g.restore();g.fillStyle='#101827';g.fillRect(0,0,405,110);g.fillRect(0,650,405,70);
- text(tournament?'CHAOS ARCADE · '+cupStage():'CHAOS ARCADE',12,15,10,'#b49aff');text('MARBLE WARS',12,35,25);text(script?'HUMOR · RESULTADO ROTEIRIZADO':courseNames[course].toUpperCase()+' · '+balls.length+' PARTICIPANTES',12,57,12,script?'#facc15':'#b9d4e7');
+ text(tournament?(worldModes.includes(tournament.mode)?modeLabels[tournament.mode].toUpperCase():'CHAOS ARCADE')+' · '+cupStage():mode.value==='worldclubs'?'CHAOS ARCADE · CLUBES DO MUNDO':mode.value==='nations'?'CHAOS ARCADE · SELEÇÕES':'CHAOS ARCADE',12,15,10,'#b49aff');text('MARBLE WARS',12,35,25);text(script?'HUMOR · RESULTADO ROTEIRIZADO':courseNames[course].toUpperCase()+' · '+balls.length+' PARTICIPANTES',12,57,12,script?'#facc15':'#b9d4e7');
  const order=[...finish,...balls.filter(b=>!b.done).sort((a,b)=>b.y-a.y)];
  order.slice(0,4).forEach((b,i)=>{g.fillStyle='#26374a';g.fillRect(10+i*99,70,94,29);badge(29+i*99,84.5,11,b.a);text((i+1)+' '+b.a[0],44+i*99,85,12,i===0?'#facc15':'#fff')});
  text(clock.toFixed(1)+' s',13,666,17,'#fff');text('CHEGARAM '+finish.length+'/'+balls.length,392,666,15,'#fff','right');
@@ -282,8 +297,8 @@ mode.onchange=()=>{if(document.querySelector('#start').disabled){mode.value=sele
 courseChoice.onchange=()=>{if(document.querySelector('#start').disabled){courseChoice.value=selectedCourse;return}selectedCourse=courseChoice.value;reset(false)};
 document.querySelector('#clean').onclick=()=>document.body.classList.add('clean');c.onclick=()=>document.body.classList.remove('clean');
 document.querySelector('#audio').onclick=async()=>{const b=document.querySelector('#audio');try{if(sound){await sound.close();sound=null;b.textContent='Som: OFF'}else{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();sound=new Audio();await sound.resume();b.textContent='Som: ON'}}catch(e){sound=null;b.textContent='Som indisponível'}};
-window.chaosProductionInfo=()=>({gameName:'Marble Wars',kind:['massive','cup40'].includes(mode.value)?'marbles':'clubs',stage:cupStage()||undefined,scripted:script,clubs:balls.map(b=>({code:b.a[0],name:b.a[1]})),arena:courseNames[course],winner:finish[0]?{code:finish[0].a[0],name:finish[0].a[1]}:null,vice:finish[1]?{code:finish[1].a[0],name:finish[1].a[1]}:null});
+window.chaosProductionInfo=()=>({gameName:'Marble Wars',kind:['massive','cup40'].includes(mode.value)?'marbles':['nations','worldcup'].includes(mode.value)?'nations':'clubs',competition:worldModes.includes(mode.value)?modeLabels[mode.value]:undefined,stage:cupStage()||undefined,scripted:script,clubs:balls.map(b=>({code:b.a[0],name:b.a[1]})),arena:courseNames[course],winner:finish[0]?{code:finish[0].a[0],name:finish[0].a[1]}:null,vice:finish[1]?{code:finish[1].a[0],name:finish[1].a[1]}:null});
 if(cupModes.includes(mode.value))document.querySelector('#rank-mode').value=mode.value;reset(false);requestAnimationFrame(loop)
 </script>
-<script src="../../engine/production.js?v=1.2"></script><script src="../../engine/recorder.js?v=1.0"></script>
+<script src="../../engine/production.js?v=1.3"></script><script src="../../engine/recorder.js?v=1.0"></script>
 </body></html>
