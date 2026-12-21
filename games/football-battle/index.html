@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Football Battle</title><style>body{margin:0;background:#101019;color:#fff;text-align:center;font:16px system-ui}canvas{display:block;width:min(100%,405px);height:auto;margin:auto}button,select{padding:10px;margin:5px;border:0;border-radius:8px}#tournament-board{max-width:580px;margin:8px auto 12px;padding:10px 14px;border:1px solid #475569;border-radius:10px;text-align:left;background:#1e293b}#tournament-board summary{cursor:pointer;color:#facc15;font-weight:700}#tournament-info{white-space:pre-line;line-height:1.45;color:#e2e8f0;font-size:14px;margin:8px 0 0}a{color:#b49aff}.clean #ui{display:none}</style><div id="ui"><a href="../../">← Chaos Arcade</a><h2>Football Battle v0.6 — Tournament</h2><select id="mode" aria-label="Modo de jogo"><option value="battle">Batalha livre</option><option value="tournament">Campeonato</option></select><select id="count" aria-label="Quantidade de clubes"><option value="4">Clássico Carioca</option><option value="20">20 clubes brasileiros</option></select><select id="arena" aria-label="Arena"><option value="classic">Clássica</option><option value="maze">Labirinto</option><option value="turbine">Turbina</option><option value="fortress">Fortaleza</option><option value="insanity">Insanity — caos extremo</option><option value="random">Aleatória</option></select><button id="restart">Nova batalha</button><button id="capture">Gravar partida</button><span id="capture-status" aria-live="polite"></span><button id="audio">Som: OFF</button><button id="record">Ocultar menus</button><details id="tournament-board" hidden><summary id="tournament-title">Campeonato</summary><div id="tournament-info" aria-live="polite"></div></details></div><canvas id="c" width="405" height="720" aria-label="Partida de Football Battle"></canvas><script>const c=document.querySelector('#c'),g=c.getContext('2d');const teams=[['BOT','#171717','#fff'],['FLA','#c51b30','#111'],['VAS','#222','#fff'],['FLU','#741d39','#31a56b'],['COR','#222','#eee'],['PAL','#087b42','#fff'],['SAO','#eee','#d22'],['SAN','#eee','#222'],['GRE','#42a5df','#111'],['INT','#d22','#fff'],['CAM','#222','#eee'],['CRU','#1859ba','#fff'],['BAH','#2265cc','#e33'],['VIT','#b22','#111'],['FOR','#2348a4','#e33'],['CEA','#222','#eee'],['CAP','#b22','#111'],['CFC','#187b42','#fff'],['GOI','#168744','#fff'],['SPO','#b22','#f4c542']];
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Football Battle</title><style>body{margin:0;background:#101019;color:#fff;text-align:center;font:16px system-ui}canvas{display:block;width:min(100%,405px);height:auto;margin:auto}button,select{padding:10px;margin:5px;border:0;border-radius:8px}#tournament-board{max-width:580px;margin:8px auto 12px;padding:10px 14px;border:1px solid #475569;border-radius:10px;text-align:left;background:#1e293b}#tournament-board summary{cursor:pointer;color:#facc15;font-weight:700}#tournament-info{white-space:pre-line;line-height:1.45;color:#e2e8f0;font-size:14px;margin:8px 0 0}#legends{max-width:700px;margin:8px auto;padding:10px 14px;border:1px solid #475569;border-radius:10px;text-align:left;background:#172338}#legends summary{cursor:pointer;color:#facc15;font-weight:700}#legends h3{margin:16px 0 8px;font-size:16px}#save-status{font-size:12px;color:#94a3b8;display:block;margin:5px 0}#legends p{font-size:13px;color:#cbd5e1}#rank-list{overflow-x:auto}#rank-list table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}#rank-list th,#rank-list td{padding:7px;text-align:right;border-bottom:1px solid #334155}#rank-list th:nth-child(2),#rank-list td:nth-child(2){text-align:left}#champions-list{max-height:300px;overflow:auto;display:grid;gap:6px}.title-entry{display:grid;grid-template-columns:1fr auto;gap:5px;padding:9px;background:#25354c;border-radius:6px}.title-entry strong{color:#facc15}.title-entry small{color:#cbd5e1}.club-chip{display:inline-block;padding:3px 6px;border:1px solid #94a3b8;border-radius:5px;color:white;background:#26354a;font-weight:bold}a{color:#b49aff}.clean #ui{display:none}</style><div id="ui"><a href="../../">← Chaos Arcade</a><h2>Football Battle v0.7 — Football Legends</h2><select id="mode" aria-label="Modo de jogo"><option value="battle">Batalha livre</option><option value="tournament">Campeonato</option></select><select id="count" aria-label="Quantidade de clubes"><option value="4">Clássico Carioca</option><option value="20">20 clubes brasileiros</option></select><select id="arena" aria-label="Arena"><option value="classic">Clássica</option><option value="maze">Labirinto</option><option value="turbine">Turbina</option><option value="fortress">Fortaleza</option><option value="insanity">Insanity — caos extremo</option><option value="random">Aleatória</option></select><button id="restart">Nova batalha</button><button id="capture">Gravar partida</button><span id="capture-status" aria-live="polite"></span><button id="audio">Som: OFF</button><button id="record">Ocultar menus</button><details id="tournament-board" hidden><summary id="tournament-title">Campeonato</summary><div id="tournament-info" aria-live="polite"></div></details><span id="save-status" role="status"></span><details id="legends"><summary>🏆 Football Legends — histórico e ranking</summary><p>Estatísticas dos campeonatos concluídos neste navegador. Não inclui batalhas livres.</p><label for="history-filter">Formato: </label><select id="history-filter"><option value="all">Todos</option><option value="4">4 clubes</option><option value="20">20 clubes</option></select><h3>Ranking histórico</h3><div id="rank-list"></div><h3>Galeria de campeões</h3><div id="champions-list"></div></details></div><canvas id="c" width="405" height="720" aria-label="Partida de Football Battle"></canvas><script>const c=document.querySelector('#c'),g=c.getContext('2d');const teams=[['BOT','#171717','#fff'],['FLA','#c51b30','#111'],['VAS','#222','#fff'],['FLU','#741d39','#31a56b'],['COR','#222','#eee'],['PAL','#087b42','#fff'],['SAO','#eee','#d22'],['SAN','#eee','#222'],['GRE','#42a5df','#111'],['INT','#d22','#fff'],['CAM','#222','#eee'],['CRU','#1859ba','#fff'],['BAH','#2265cc','#e33'],['VIT','#b22','#111'],['FOR','#2348a4','#e33'],['CEA','#222','#eee'],['CAP','#b22','#111'],['CFC','#187b42','#fff'],['GOI','#168744','#fff'],['SPO','#b22','#f4c542']];
 const X=202.5,Y=335,r=14;let balls=[],out=[],t=0,ready=0,champ=null,R=174,n=4,active=false,reason='',lastOut='',outAt=0,bursts=[],victoryAge=0;
 const names={classic:'CLÁSSICA',maze:'LABIRINTO',turbine:'TURBINA',fortress:'FORTALEZA',insanity:'INSANITY'};let arena='classic',tournament=null;function resetBattle(count,start=true,participants=null){let choice=document.querySelector('#arena').value;arena=choice==='random'?Object.keys(names)[Math.floor(Math.random()*Object.keys(names).length)]:choice;n=count;t=0;ready=3;R=174;champ=null;out=[];active=start;reason='';lastOut='';outAt=0;bursts=[];victoryAge=0;const roster=participants?participants.slice():teams.slice(0,n);for(let i=roster.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roster[i],roster[j]]=[roster[j],roster[i]]}balls=roster.map((a,i)=>{let ang=i*2.39996,rad=110*Math.sqrt((i+.5)/n),v=Math.random()*6.28;return{a,x:X+rad*Math.cos(ang),y:Y+rad*Math.sin(ang),vx:85*Math.cos(v),vy:85*Math.sin(v),live:true}})}
 const dist=b=>Math.hypot(b.x-X,b.y-Y);
@@ -63,6 +63,82 @@ if(tournament){
  else {text(m.roster.map(a=>a[0]).join('  ×  '),X,665,20,'#fff','center');if(m.result&&!tournament.done)text('CLASSIFICADO: '+m.result.ranking[0][0],X,691,13,'#4ade80','center')}
 }
 if(champ){g.fillStyle='#101827f5';g.fillRect(15,205,375,280);g.strokeStyle='#facc15';g.lineWidth=2;g.strokeRect(15,205,375,280);drawConfetti();text(tournament?(tournament.done?'CAMPEÃO DO TORNEIO':'VENCEDOR DA DISPUTA'):'🏆 CAMPEÃO',X,239,tournament?22:25,'#facc15','center');badge(g,X,309,46,champ.a[0],champ.a[1],champ.a[2]);text(champ.a[0],X,370,29,'#fff','center');let second=out[out.length-1];if(second)text((tournament&&!tournament.done?'2º LUGAR: ':'VICE: ')+second.a[0],X,405,18,'#cbd5e1','center');text(reason+' · '+t.toFixed(1)+' s',X,451,13,'#cbd5e1','center')}}
+// Local archive: one checkpoint per format and a compact append-only record of completed championships.
+const SAVE_KEY='chaos-arcade.football-legends.v1',validCodes=new Set(teams.map(a=>a[0]));
+const isCode=x=>typeof x==='string'&&validCodes.has(x);
+const isTeam=x=>Array.isArray(x)&&isCode(x[0])&&teams.some(a=>a[0]===x[0]&&a[1]===x[1]&&a[2]===x[2]);
+const isCount=x=>x===4||x===20;
+const isId=x=>typeof x==='string'&&x.length>0&&x.length<=100;
+const isDate=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
+const unique=a=>new Set(a).size===a.length;
+function validMatch(m,allowed){
+ if(!m||!['group','quarter','semi','final'].includes(m.stage)||typeof m.label!=='string'||m.label.length>40||!Array.isArray(m.roster)||m.roster.length<2||m.roster.length>5||!m.roster.every(a=>isTeam(a)&&allowed.has(a[0]))||!unique(m.roster.map(a=>a[0])))return false;
+ if(m.result===null)return true;
+ const r=m.result;
+ return !!r&&Array.isArray(r.ranking)&&r.ranking.length===m.roster.length&&r.ranking.every(a=>isTeam(a)&&m.roster.some(b=>b[0]===a[0]))&&unique(r.ranking.map(a=>a[0]))&&Number.isFinite(r.time)&&r.time>=0&&r.time<=61&&typeof r.reason==='string'&&r.reason.length<100&&Object.hasOwn(names,r.arena);
+}
+function validTournament(s,count){
+ if(!s||s.count!==count||!isId(s.id)||!Array.isArray(s.groups)||s.groups.length!==(count===4?1:4)||!s.groups.every(g=>Array.isArray(g)&&g.length===(count===4?4:5)&&g.every(r=>r&&isTeam(r.team)&&Number.isInteger(r.points)&&r.points>=0&&r.points<=15&&Number.isInteger(r.wins)&&r.wins>=0&&r.wins<=3&&Number.isInteger(r.lastRank)&&r.lastRank>=0&&r.lastRank<=999)))return false;
+ const codes=s.groups.flat().map(r=>r.team[0]),allowed=new Set(codes);
+ if(!unique(codes)||codes.some(c=>!teams.slice(0,count).some(a=>a[0]===c)))return false;
+ if(!Array.isArray(s.matches)||s.matches.length<1||s.matches.length>(count===4?6:11)||!s.matches.every(m=>validMatch(m,allowed)&&(m.stage!=='group'||Number.isInteger(m.group)&&m.group>=0&&m.group<s.groups.length&&m.roster.every(a=>s.groups[m.group].some(row=>row.team[0]===a[0]))))||!Number.isInteger(s.index)||s.index<0||s.index>=s.matches.length)return false;
+ if(!s.matches.slice(0,s.index).every(m=>m.result)||s.matches.slice(s.index+1).some(m=>m.result))return false;
+ if(typeof s.done!=='boolean')return false;
+ if(s.done)return s.index===s.matches.length-1&&s.matches[s.index].stage==='final'&&!!s.matches[s.index].result&&isTeam(s.champion)&&isTeam(s.runnerUp)&&s.champion[0]===s.matches[s.index].result.ranking[0][0]&&s.runnerUp[0]===s.matches[s.index].result.ranking[1][0];
+ return s.champion===null&&s.runnerUp===null&&!(s.matches[s.index].stage==='final'&&s.matches[s.index].result);
+}
+function validHistory(h){
+ return !!h&&isId(h.id)&&isDate(h.date)&&isCount(h.count)&&isCode(h.champion)&&isCode(h.runnerUp)&&h.champion!==h.runnerUp&&Array.isArray(h.clubs)&&h.clubs.length===h.count&&unique(h.clubs)&&h.clubs.every(c=>isCode(c)&&teams.slice(0,h.count).some(a=>a[0]===c))&&h.clubs.includes(h.champion)&&h.clubs.includes(h.runnerUp)&&Array.isArray(h.matches)&&h.matches.length===(h.count===4?6:11)&&h.matches.every(m=>m&&Array.isArray(m.clubs)&&m.clubs.length>=2&&m.clubs.length<=5&&unique(m.clubs)&&m.clubs.every(c=>h.clubs.includes(c))&&m.clubs.includes(m.winner))&&h.matches.at(-1).winner===h.champion&&h.matches.at(-1).clubs.includes(h.runnerUp);
+}
+let storageOK=true,storageNotice='';
+function blankArchive(){return{version:1,slots:{},history:[],settings:{mode:'battle',count:'4',arena:'classic'}}}
+function readArchive(){
+ const data=blankArchive();
+ try{
+  if(!window.localStorage){storageOK=false;return data}
+  const raw=window.localStorage.getItem(SAVE_KEY);if(!raw)return data;
+  const parsed=JSON.parse(raw);if(!parsed||parsed.version!==1)throw Error('Versão desconhecida');
+  for(const c of [4,20]){if(parsed.slots?.[c]){if(validTournament(parsed.slots[c],c))data.slots[c]=parsed.slots[c];else storageNotice='Um campeonato salvo inválido foi ignorado.'}}
+  if(Array.isArray(parsed.history)){const seen=new Set();data.history=parsed.history.filter(h=>validHistory(h)&&!seen.has(h.id)&&seen.add(h.id));if(data.history.length!==parsed.history.length)storageNotice='Registros históricos inválidos foram ignorados.'}
+  const settings=parsed.settings||{};data.settings={mode:settings.mode==='tournament'?'tournament':'battle',count:settings.count==='20'?'20':'4',arena:settings.arena==='random'||Object.hasOwn(names,settings.arena)?settings.arena:'classic'};
+ }catch(e){storageNotice='Não foi possível ler os dados salvos; histórico indisponível.';storageOK=false}
+ return data;
+}
+let archive=readArchive(),idSequence=0;
+function championshipId(){
+ if(window.crypto?.randomUUID)return window.crypto.randomUUID();
+ let id;do{id=Date.now().toString(36)+'-'+(++idSequence).toString(36)}while(archive.history.some(h=>h.id===id)||Object.values(archive.slots).some(s=>s.id===id));return id;
+}
+function recordChampion(s){
+ if(!s.done||archive.history.some(h=>h.id===s.id))return;
+ archive.history.push({id:s.id,date:new Date().toISOString(),count:s.count,champion:s.champion[0],runnerUp:s.runnerUp[0],clubs:s.groups.flat().map(r=>r.team[0]),matches:s.matches.map(m=>({clubs:m.roster.map(a=>a[0]),winner:m.result.ranking[0][0]}))});
+}
+function saveArchive(){
+ if(tournament){archive.slots[tournament.count]=tournament;if(tournament.done)recordChampion(tournament)}
+ const mode=document.querySelector('#mode').value,count=document.querySelector('#count').value,choice=document.querySelector('#arena').value;
+ archive.settings={mode:mode==='tournament'?'tournament':'battle',count:count==='20'?'20':'4',arena:choice==='random'||Object.hasOwn(names,choice)?choice:'classic'};
+ try{if(!window.localStorage)throw Error('Storage unavailable');if(storageNotice.startsWith('Não foi possível ler'))throw Error('Unreadable saved data');window.localStorage.setItem(SAVE_KEY,JSON.stringify(archive));storageOK=true}catch(e){storageOK=false}
+ document.querySelector('#save-status').textContent=storageOK?(storageNotice||'✓ Progresso salvo neste navegador.'):(storageNotice||'Salvamento local indisponível; dados mantidos somente nesta sessão.');
+}
+function getLeaderboard(filter='all'){
+ const history=archive.history.filter(h=>filter==='all'||String(h.count)===filter),stats=new Map();
+ for(const h of history){
+  for(const code of h.clubs){if(!stats.has(code))stats.set(code,{code,titles:0,vice:0,tournaments:0,matches:0,wins:0});stats.get(code).tournaments++}
+  stats.get(h.champion).titles++;stats.get(h.runnerUp).vice++;
+  for(const m of h.matches){for(const c of m.clubs)stats.get(c).matches++;stats.get(m.winner).wins++}
+ }
+ return {history,rows:[...stats.values()].sort((a,b)=>b.titles-a.titles||b.vice-a.vice||b.wins-a.wins||a.code.localeCompare(b.code))};
+}
+function updateLegendsUI(){
+ const f=document.querySelector('#history-filter').value||'all',{history,rows}=getLeaderboard(f),rank=document.querySelector('#rank-list'),gallery=document.querySelector('#champions-list');
+ // Only canonical team codes and numeric aggregates enter HTML.
+ rank.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Clube</th><th>Títulos</th><th>Vices</th><th>Camp.</th><th>Jogos</th><th>Vitórias</th><th>%</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><span class="club-chip">'+x.code+'</span></td><td>'+x.titles+'</td><td>'+x.vice+'</td><td>'+x.tournaments+'</td><td>'+x.matches+'</td><td>'+x.wins+'</td><td>'+Math.round(100*x.wins/x.matches)+'%</td></tr>').join('')+'</tbody></table>':'<p>Nenhum campeonato concluído neste formato.</p>';
+ gallery.innerHTML=history.length?history.slice().reverse().map(h=>'<div class="title-entry"><strong>🏆 '+h.champion+' · Vice '+h.runnerUp+'</strong><small>'+h.count+' clubes</small><small>'+new Date(h.date).toLocaleDateString('pt-BR')+'</small><small>'+h.matches.length+' disputas</small></div>').join(''):'<p>Conclua um campeonato para inaugurar a galeria.</p>';
+}
+function restoreResult(match){
+ resetBattle(match.roster.length,false,match.roster);const result=match.result;arena=result.arena;t=result.time;R=arenaRadius();ready=0;active=true;reason=result.reason;victoryAge=3;
+ champ=balls.find(b=>b.a[0]===result.ranking[0][0]);champ.x=X;champ.y=Y;balls.forEach(b=>b.live=b===champ);out=result.ranking.slice(1).reverse().map(a=>balls.find(b=>b.a[0]===a[0]));
+}
 // The competition controller uses the same physics for every heat and duel.
 function shuffled(roster){const a=roster.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeTournament(count){
@@ -72,7 +148,7 @@ function makeTournament(count){
  function heat(group,index,label){return{stage:'group',label,group:index,roster:group.map(x=>x.team),result:null}}
  if(count===4){for(let i=0;i<3;i++)matches.push(heat(groups[0],0,'CLASSIFICAÇÃO '+(i+1)+'/3'))}
  else groups.forEach((group,i)=>matches.push(heat(group,i,'GRUPO '+String.fromCharCode(65+i))));
- return{count,groups,matches,index:0,done:false,champion:null,runnerUp:null};
+ return{id:championshipId(),count,groups,matches,index:0,done:false,champion:null,runnerUp:null};
 }
 function currentMatch(){return tournament?.matches[tournament.index]}
 function standings(group){return group.slice().sort((a,b)=>b.points-a.points||b.wins-a.wins||a.lastRank-b.lastRank)}
@@ -80,7 +156,7 @@ function addDuels(stage,label,pairs){pairs.forEach((roster,i)=>tournament.matche
 function finishTournamentMatch(){
  const match=currentMatch();if(!match||match.result)return;
  const ranking=[champ.a,...out.slice().reverse().map(b=>b.a)];
- match.result={ranking,time:t,reason};
+ match.result={ranking,time:t,reason,arena};
  if(match.stage==='group'){
   const group=tournament.groups[match.group];
   ranking.forEach((team,i)=>{const row=group.find(x=>x.team[0]===team[0]);row.points+=[5,3,2,1,0][i]||0;row.wins+=i===0?1:0;row.lastRank=i});
@@ -96,7 +172,7 @@ function finishTournamentMatch(){
   const q=tournament.matches.filter(m=>m.stage==='semi');
   if(q.every(m=>m.result))addDuels('final','GRANDE FINAL',[[q[0].result.ranking[0],q[1].result.ranking[0]]]);
  }else if(match.stage==='final'){tournament.done=true;tournament.champion=ranking[0];tournament.runnerUp=ranking[1]}
- updateTournamentUI();
+ saveArchive();updateLegendsUI();updateTournamentUI();
 }
 function tournamentCaption(){const m=currentMatch();return tournament.done?'CAMPEÃO: '+tournament.champion[0]:m.label+' · '+(tournament.index+1)+'/'+(tournament.count===4?6:11)}
 function updateTournamentUI(){
@@ -112,12 +188,15 @@ function updateTournamentUI(){
 }
 function reset(start=true){
  const count=+document.querySelector('#count').value;
- if(document.querySelector('#mode').value!=='tournament'){tournament=null;resetBattle(count,start);updateTournamentUI();return}
- if(!tournament||tournament.count!==count||(start&&tournament.done))tournament=makeTournament(count);
+ if(document.querySelector('#mode').value!=='tournament'){tournament=null;resetBattle(count,start);saveArchive();updateTournamentUI();return}
+ if(!tournament||tournament.count!==count)tournament=archive.slots[count]||makeTournament(count);
+ if(start&&tournament.done)tournament=makeTournament(count);
  else if(start&&currentMatch().result)tournament.index++;
- const roster=currentMatch().roster;resetBattle(roster.length,start,roster);updateTournamentUI();
+ const match=currentMatch(),roster=match.roster;
+ if(!start&&match.result)restoreResult(match);else resetBattle(roster.length,start,roster);
+ saveArchive();updateTournamentUI();
 }
-let formatMode='battle',formatCount='4',formatArena='classic';
+let formatMode=archive.settings.mode,formatCount=archive.settings.count,formatArena=archive.settings.arena;
 function resetFormat(){
  const mode=document.querySelector('#mode'),count=document.querySelector('#count');
  if(document.querySelector('#restart').disabled){mode.value=formatMode;count.value=formatCount;return}
@@ -125,4 +204,6 @@ function resetFormat(){
 }
 
 function loop(now){acc+=Math.min(.1,(now-last)/1000||0);last=now;while(acc>=1/120){step(1/120);acc-=1/120}draw();requestAnimationFrame(loop)}
-document.querySelector('#restart').onclick=()=>reset(true);document.querySelector('#mode').onchange=resetFormat;document.querySelector('#count').onchange=resetFormat;document.querySelector('#arena').onchange=()=>{const field=document.querySelector('#arena');if(document.querySelector('#restart').disabled){field.value=formatArena;return}formatArena=field.value;if(!tournament)reset(false);else if(!active&&!currentMatch().result)reset(false)};document.querySelector('#record').onclick=()=>document.body.classList.add('clean');c.onclick=()=>document.body.classList.remove('clean');reset(false);requestAnimationFrame(loop)</script><script src="../../engine/recorder.js?v=0.5"></script></html>
+document.querySelector('#restart').onclick=()=>reset(true);document.querySelector('#mode').onchange=resetFormat;document.querySelector('#count').onchange=resetFormat;document.querySelector('#arena').onchange=()=>{const field=document.querySelector('#arena');if(document.querySelector('#restart').disabled){field.value=formatArena;return}formatArena=field.value;if(!tournament)reset(false);else if(!active&&!currentMatch().result)reset(false);else saveArchive()};document.querySelector('#record').onclick=()=>document.body.classList.add('clean');c.onclick=()=>document.body.classList.remove('clean');document.querySelector('#history-filter').onchange=updateLegendsUI;
+if(storageOK){document.querySelector('#mode').value=formatMode;document.querySelector('#count').value=formatCount;document.querySelector('#arena').value=formatArena}
+reset(false);updateLegendsUI();requestAnimationFrame(loop)</script><script src="../../engine/recorder.js?v=0.5"></script></html>

@@ -1,5 +1,12 @@
 # Histórico
 
+## Football Battle 0.7 — Football Legends — 2026-12-21
+- Checkpoints locais independentes para campeonatos de 4 e 20 clubes. Resultados concluídos e classificação são restaurados ao reabrir; uma disputa interrompida recomeça do início.
+- Ranking histórico dos torneios concluídos: títulos, vices, campeonatos, jogos, vitórias e aproveitamento. Filtro por formato e galeria cronológica de campeões/vice.
+- Registro único por torneio, validação de dados salvos, mensagem de indisponibilidade de armazenamento; dados ficam no navegador, sem conta ou servidor. Batalhas livres não entram no histórico.
+- Mantidos cinco arenas, gravador e modos anteriores. Regressão: 250 batalhas livres e 20 torneios (170 disputas), zero desempates por tempo. Testes de recarga, alternância de formato, ranking, título único e armazenamento inválido/bloqueado aprovados em DOM simulado.
+- O histórico não é sincronizado entre aparelhos ou navegadores e pode ser removido ao limpar os dados do site.
+
 ## Football Battle 0.6 — Tournament — 2026-12-21
 - Modo Campeonato independente da batalha livre, nas cinco arenas disponíveis.
 - Quatro clubes: três baterias de classificação, semifinais 1º × 4º e 2º × 3º, e grande final (6 disputas). Vinte clubes: quatro grupos sorteados de cinco, dois classificados por grupo, quartas, semifinais e final (11 disputas).

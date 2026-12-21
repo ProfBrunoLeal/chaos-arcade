@@ -51,3 +51,13 @@ node tests/tournament.cjs
 | 20 | 10 | 110 | 45,23 s | 55,58 s | 0 |
 
 A regressão das 250 batalhas livres manteve os resultados da v0.5. As telas de grupo, semifinal e campeão foram renderizadas e conferidas em Canvas local.
+
+## Football Legends (v0.7)
+
+```sh
+node tests/legends.cjs
+```
+
+Teste sem dependências externas, simulando localStorage entre sessões: recuperação de resultados e classificação, troca entre modos e formatos, reinício de disputa interrompida, final restaurada, título sem duplicação, ranking por formato e combinado, galeria e degradação segura com dados inválidos ou armazenamento bloqueado. Inclui conclusão de campeonatos de 4 e 20 clubes.
+
+Regressão v0.7: 250 partidas livres mantiveram os resultados da v0.5; 20 torneios completos (170 disputas), 45,33–56,07 s, sem desempates por tempo. A gravação com voz e persistência no navegador real ainda não foram testadas nesta versão.
