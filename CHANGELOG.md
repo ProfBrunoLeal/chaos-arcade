@@ -1,5 +1,11 @@
 # Histórico
 
+## Marble Wars 0.5 — Gravity Rush — 2026-12-21
+- Corridas de 4 e 20 clubes e novo modo de 40 bolinhas numeradas, com três pistas (Engrenagens, Pinball e Labirinto móvel), escolha aleatória, obstáculos móveis e percurso ampliado. Modo de humor Botafogo/Flamengo separado e explicitamente roteirizado.
+- Largada manual com contagem regressiva, câmera vertical, classificação ao vivo, rastros, progresso e pódio com tempos reais.
+- Integração com Chaos Recorder e Production Studio: marcação das chegadas, sugestões de clipes e textos de publicação identificando pista, vencedor e modo.
+- 135 corridas físicas simuladas, 100% dos participantes cruzaram a meta (33,0–59,4 s de duração total, sem a contagem regressiva); modo roteirizado e estado de espera também aprovados. Prévia em Canvas local conferida. Gravação e narração no dispositivo real ainda pendentes.
+
 ## Production Studio 1.0 — ajuste de recorte — 2026-12-21
 - Teste real em Chrome confirmou gravação silenciosa, prévia, link de vídeo completo e painel de publicação. Ajuste do recorte para considerar duração real da mídia e aceitar o fim natural de WebM, que pode divergir da duração de relógio.
 

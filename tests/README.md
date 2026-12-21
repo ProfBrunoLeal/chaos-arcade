@@ -100,3 +100,12 @@ node tests/recorder-production.cjs
 Testes de sugestões de melhores momentos, geração de título e descrição com resultado real, recorte por reprodução em mídia simulada, conservação da trilha de áudio, tratamento de navegador incompatível e limpeza de recursos. Teste do gravador valida preferência MP4 com fallback WebM, marcadores de eventos, voz direta e teste de microfone que não reinicia a partida.
 
 Regressão completa: 250 batalhas livres, 170 disputas de campeonato e 125 duelos (545 partidas), zero desempates por tempo; Legends e Spectacle também passaram. Teste da exportação real e do microfone depende do navegador/aparelho.
+
+## Marble Wars (v0.5)
+
+```sh
+node tests/marble-wars.cjs
+node tests/production.cjs
+```
+
+135 corridas (15 sementes por pista e quantidade), verificando todos os participantes na chegada, classificação sem duplicatas, valores físicos finitos, duração máxima de 68 s e primeira chegada após 14 s. Resultado: 100% concluídas, 33,0–59,4 s de duração total de jogo, sem contagem regressiva. Validados também modo humorístico roteirizado, largada manual, sugestões de melhores momentos das chegadas e metadados de publicação. A gravação no navegador real ainda precisa ser testada para este jogo.

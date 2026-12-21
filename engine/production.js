@@ -10,18 +10,18 @@ function highlights(duration,marks){
  const final=marks.slice().reverse().find(m=>m.type==='champion');
  if(final)push('final','Final e campeão',Math.max(0,final.at-15),Math.min(d,final.at+2.5));
  else push('ending','Trecho final',d-18,d);
- const eliminations=marks.filter(m=>m.type==='elimination');
+ const eliminations=marks.filter(m=>m.type==='elimination'||m.type==='finish');
  if(eliminations.length){
   let best=null;for(const e of eliminations){const count=eliminations.filter(m=>m.at>=e.at&&m.at<=e.at+12).length;if(!best||count>best.count)best={at:e.at,count}}
-  push('action','Sequência de eliminações',best.at-2,best.at+16);
+  push('action',eliminations.some(m=>m.type==='finish')?'Sequência de chegadas':'Sequência de eliminações',best.at-2,best.at+16);
  }
  push('intro','Abertura',0,Math.min(8,d));
  return result;
 }
 function publication(info){
- const roster=(info?.clubs||[]).map(c=>c.name||c.code),duel=roster.length===2?roster.join(' × '):roster.length+' clubes';
- const title=info?.winner?duel+' | '+info.winner.name+(info.stage&&info.stage!=='GRANDE FINAL'?' venceu! ⚽':' campeão! ⚽'):duel+' | Football Battle ⚽';
- const lines=[info?.winner?info.winner.name+' venceu a disputa'+(info.vice?' e '+info.vice.name+' ficou em segundo lugar.':'.'):'Confira a batalha e descubra o vencedor.',info?.arena?'Arena: '+info.arena+'.':null,info?.stage?'Fase: '+info.stage+'.':null,'Qual clube você colocaria na próxima batalha?','#FootballBattle #ChaosArcade #Futebol #Shorts'].filter(Boolean);
+ const roster=(info?.clubs||[]).map(c=>c.name||c.code),game=info?.gameName||'Football Battle',marble=game==='Marble Wars',duel=roster.length===2?roster.join(' × '):roster.length+(info?.kind==='marbles'?' bolinhas':' clubes');
+ const title=(info?.scripted?'Humor roteirizado · ':'')+(info?.winner?duel+' | '+info.winner.name+(marble?' venceu!':info.stage&&info.stage!=='GRANDE FINAL'?' venceu! ⚽':' campeão! ⚽'):duel+' | '+game+(marble?'':' ⚽'));
+ const lines=[info?.winner?info.winner.name+(marble?' venceu a corrida':' venceu a disputa')+(info.vice?' e '+info.vice.name+' ficou em segundo lugar.':'.'):(marble?'Confira a corrida e descubra o vencedor.':'Confira a batalha e descubra o vencedor.'),info?.arena?(marble?'Pista: ':'Arena: ')+info.arena+'.':null,info?.stage?'Fase: '+info.stage+'.':null,info?.scripted?'Simulação humorística com resultado roteirizado.':null,marble?'Qual participante você escolhe para a próxima corrida?':'Qual clube você colocaria na próxima batalha?',marble?'#MarbleWars #ChaosArcade #MarbleRace #Shorts':'#FootballBattle #ChaosArcade #Futebol #Shorts'].filter(Boolean);
  return{title,description:lines.join('\n')};
 }
 function waitEvent(target,type,timeout=6000){return new Promise((resolve,reject)=>{let timer;const clean=()=>{clearTimeout(timer);target.removeEventListener(type,ok);target.removeEventListener('error',bad)};const ok=()=>{clean();resolve()};const bad=()=>{clean();reject(Error('Não foi possível ler o vídeo.'))};target.addEventListener(type,ok,{once:true});target.addEventListener('error',bad,{once:true});timer=setTimeout(()=>{clean();reject(Error('O navegador não conseguiu acessar esse trecho.'))},timeout)})}
