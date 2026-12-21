@@ -61,3 +61,21 @@ node tests/legends.cjs
 Teste sem dependências externas, simulando localStorage entre sessões: recuperação de resultados e classificação, troca entre modos e formatos, reinício de disputa interrompida, final restaurada, título sem duplicação, ranking por formato e combinado, galeria e degradação segura com dados inválidos ou armazenamento bloqueado. Inclui conclusão de campeonatos de 4 e 20 clubes.
 
 Regressão v0.7: 250 partidas livres mantiveram os resultados da v0.5; 20 torneios completos (170 disputas), 45,33–56,07 s, sem desempates por tempo. A gravação com voz e persistência no navegador real ainda não foram testadas nesta versão.
+
+## Rivalries (v0.8)
+
+```sh
+node tests/rivalries.cjs
+```
+
+Valida 67 clubes, 21 seleções prontas, 125 duelos (25 sementes por arena), seleção personalizada com quantidade exata, bloqueio do modo campeonato para 2 clubes, campeonatos personalizado e mundial, ranking internacional, salvamento independente por conjunto de clubes e leitura do estado anterior sem configuração de rivalidades.
+
+| Arena | Duelos | Mínimo | Máximo | Desempates por tempo |
+|---|---:|---:|---:|---:|
+| Clássica | 25 | 45,43 s | 52,03 s | 0 |
+| Labirinto | 25 | 45,47 s | 53,73 s | 0 |
+| Turbina | 25 | 48,29 s | 53,51 s | 0 |
+| Fortaleza | 25 | 45,36 s | 54,27 s | 0 |
+| Insanity | 25 | 45,33 s | 55,73 s | 0 |
+
+Regressão: testes de Legends, 250 batalhas livres e 20 torneios (170 disputas) aprovados. Prévia de duelo e Mundial inspecionada em Canvas local.

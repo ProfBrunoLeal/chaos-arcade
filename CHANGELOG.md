@@ -1,5 +1,13 @@
 # Histórico
 
+## Football Battle 0.8 — Rivalries — 2026-12-21
+- Catálogo de 67 clubes com siglas, nomes e marcadores gráficos originais baseados em cores; 21 seleções prontas de 2, 4 ou 20 clubes, incluindo clássicos brasileiros, rivalidades internacionais, seleções continentais e Mundial personalizado. Não são listas oficiais de competições reais.
+- Duelo de 2 clubes no modo livre, mais seleção livre de 2, 4 ou 20 clubes com busca por nome/sigla e validação de quantidade. Campeonatos continuam nos formatos de 4 ou 20.
+- Checkpoints independentes por conjunto de clubes, mantendo os arquivos locais e históricos existentes da v0.7. Ranking inclui os novos clubes.
+- Mantidos cinco arenas, portões estreitos, gravador e progressão dos torneios. Contraste dos marcadores aprimorado e rivalidade identificada no vídeo.
+- 125 duelos (45,33–55,73 s), 250 batalhas livres de regressão e 20 torneios de regressão (170 disputas), sem desempates por tempo. Testados também torneios personalizados e mundiais, recarga, compatibilidade de armazenamento v0.7 e seleção sem duplicatas.
+- Prévia renderizada em Canvas local; teste no celular real e gravação com narração permanecem pendentes.
+
 ## Football Battle 0.7 — Football Legends — 2026-12-21
 - Checkpoints locais independentes para campeonatos de 4 e 20 clubes. Resultados concluídos e classificação são restaurados ao reabrir; uma disputa interrompida recomeça do início.
 - Ranking histórico dos torneios concluídos: títulos, vices, campeonatos, jogos, vitórias e aproveitamento. Filtro por formato e galeria cronológica de campeões/vice.
