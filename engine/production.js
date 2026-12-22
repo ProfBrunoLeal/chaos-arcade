@@ -19,10 +19,18 @@ function highlights(duration,marks){
  if(close)push('close','Disputa acirrada',close.at-7,close.at+9);
  if(lead.length){const best=lead.reduce((a,b)=>lead.filter(m=>Math.abs(m.at-b.at)<=6).length>lead.filter(m=>Math.abs(m.at-a.at)<=6).length?b:a,lead[0]);push('lead','Trocas de liderança',best.at-6,best.at+10)}
  if(podium)push('podium','Pódio e resultado',podium.at-5,podium.at+3);
+ const chickenEnd=marks.slice().reverse().find(m=>m.type==='chicken-end');
+ if(chickenEnd)push('chicken-result','Desfecho da galinha',chickenEnd.at-12,chickenEnd.at+3);
+ const clears=marks.filter(m=>m.type==='clear');if(clears.length){const best=clears.reduce((a,b)=>clears.filter(m=>Math.abs(m.at-b.at)<8).length>clears.filter(m=>Math.abs(m.at-a.at)<8).length?b:a,clears[0]);push('chicken-action','Obstáculos superados',best.at-5,best.at+11)}
  push('intro','Abertura',0,Math.min(8,d));
  return result;
 }
 function publication(info){
+ if(info?.gameName==='Chicken Panic'){
+  const won=info.outcome==='won',lost=info.outcome==='lost',distance=Number(info.distance)||0;
+  return {title:'Chicken Panic | '+(won?'A galinha escapou!':lost?'Pânico na fazenda!':'Até onde a galinha chega?')+' · '+distance+' pts',description:'Desafio Chicken Panic · '+(info.difficulty||'Corrida')+'\nDistância: '+distance+' / '+info.goal+' · Obstáculos superados: '+info.obstacles+'\nVocê conseguiria chegar mais longe?\n#ChickenPanic #ChaosArcade #Shorts'};
+ }
+
  const roster=(info?.clubs||[]).map(c=>c.name||c.code),game=info?.gameName||'Football Battle',marble=game==='Marble Wars',duel=roster.length===2?roster.join(' × '):roster.length+(info?.kind==='marbles'?' bolinhas':info?.kind==='nations'?' seleções':' clubes');
  const title=(info?.scripted?'Humor roteirizado · ':'')+(info?.competition?info.competition+' · ':'')+(info?.winner?duel+' | '+info.winner.name+(marble?(info.stage==='GRANDE FINAL'?' campeão!':' venceu!'):info.stage&&info.stage!=='GRANDE FINAL'?' venceu! ⚽':' campeão! ⚽'):duel+' | '+game+(marble?'':' ⚽'));
  const lines=[info?.winner?info.winner.name+(marble?' venceu a corrida':' venceu a disputa')+(info.vice?' e '+info.vice.name+' ficou em segundo lugar.':'.'):(marble?'Confira a corrida e descubra o vencedor.':'Confira a batalha e descubra o vencedor.'),info?.arena?(marble?'Pista: ':'Arena: ')+info.arena+'.':null,info?.competition?'Competição: '+info.competition+'.':null,info?.stage?'Fase: '+info.stage+'.':null,info?.scripted?'Simulação humorística com resultado roteirizado.':null,marble?'Qual participante você escolhe para a próxima corrida?':'Qual clube você colocaria na próxima batalha?',marble?'#MarbleWars #ChaosArcade #MarbleRace #Shorts':'#FootballBattle #ChaosArcade #Futebol #Shorts'].filter(Boolean);

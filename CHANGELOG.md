@@ -1,5 +1,11 @@
 # Histórico
 
+## Chicken Panic 0.2 — Farm Escape — 2026-12-22
+- Corrida original vertical com personagem desenhada, percurso de 4.700 unidades em três zonas visuais, 16 obstáculos (buracos, feno, caixas e barris móveis), três dificuldades, mensagens de colisão e vitória. Tranquilo é o padrão.
+- Controle por toque e teclado, ou voz processada localmente; calibração de silêncio e fala confortável, sensibilidade, indicador de nível e detecção de pico com histerese (não pula repetidamente com som contínuo). Não exige gritos.
+- Recorde e vitórias por dificuldade no navegador (o recorde do protótipo é mantido em sua chave antiga, sem misturar percursos incompatíveis). Integração do gravador e Production Studio, com sugestões de obstáculos e desfecho. Gravação de voz continua opt-in.
+- Testes de física: cinco estratégias de salto por dificuldade, todas as dificuldades vencíveis, queda e parada verificadas. Calibração e salto por voz simulada aprovados; regressão dos módulos de gravação e publicação aprovada. Prévia local em Canvas inspecionada. Microfone e gravação reais ainda pendentes.
+
 ## Marble Wars 1.0 — Marble Spectacle — 2026-12-22
 - Modo Espetáculo opcional: abertura com todos os participantes (até 40), trilhos iluminados, destaque do líder, avisos de mudança de liderança e disputa apertada, câmera suave com breve retenção na chegada do vencedor. Modo clássico preservado; efeitos não alteram a física.
 - Seis efeitos sonoros originais sintetizados (largada, troca de líder, disputa apertada, vencedor, chegada e pódio), áudio local opcional e rota de mixagem do gravador já existente. Não são gravações de ambiente real.

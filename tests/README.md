@@ -175,3 +175,13 @@ node tests/recorder-production.cjs
 Teste de isolamento: mesma semente em modos Espetáculo e clássico produz exatamente os mesmos vencedores, ordenação e tempos. Verifica marcação de largada, mudanças de liderança, setores, primeira chegada, todas as chegadas e pódio; síntese dos seis efeitos por Web Audio simulado, rota de áudio e fallback clássico. Production Studio verifica os novos clipes e limites do vídeo.
 
 Regressão completa: 668 corridas principais (180 livres originais, 168 de campeonatos anteriores, 80 livres internacionais e 240 de mundiais) com resultados idênticos à v0.9. Persistência e gravador simulado aprovados. Abertura de 40 participantes, corrida, liderança, chegada e pódio renderizados em Canvas local. Reprodução de áudio, gravação e narração no dispositivo real ainda pendentes.
+
+## Chicken Panic (v0.2)
+
+```sh
+node tests/chicken-panic.cjs
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+Cinco distâncias de salto automatizado por dificuldade. Estratégias venceram em Tranquilo (5/5, 35,87 s), Desafio (2/5, 33,05 s) e Caos (2/5, 28,24 s), sem contagem regressiva. Também testa queda sem saltar, parada quando não há comando, calibração e histerese de voz simulada, metadados/clipes e compatibilidade do gravador. A prévia do canvas foi inspecionada; microfone físico e captura de vídeo/voz no aparelho real ainda não foram verificados.
