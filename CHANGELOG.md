@@ -1,5 +1,12 @@
 # Histórico
 
+## Chicken Panic 0.3 — Chicken Challenge — 2026-12-22
+- Três fases independentes: Fuga da Fazenda (16 obstáculos), Celeiro Maluco (13) e Pântano Misterioso (14), com cenários próprios, troncos/pedras e três dificuldades em todas. Recordes anteriores da fazenda preservados; progresso salvo por fase/dificuldade no navegador.
+- Quatro personagens cosméticos: Galinha Clássica, Douradinha (2.400 unidades), Ninja Penosa (uma vitória) e Galo Rebelde (três vitórias). Seleção salva; nenhum altera a física.
+- Duelo local por turnos: duas tentativas com a mesma fase e dificuldade; vitória do mais distante, ou menor tempo quando os dois concluem; empate possível. Resultado na tela e metadados do jogador no gravador. Duelo em andamento não é salvo.
+- Cinco efeitos cômicos originais sintetizados (largada, salto, obstáculo, derrota e vitória), som local opcional e mixagem do gravador. Som local suspenso durante controle por voz para evitar interferência.
+- 117 tentativas automatizadas nas nove combinações, 74 estratégias vencedoras; todas as combinações vencíveis. Testados recordes, desbloqueios, torneio por turnos, áudio simulado e regressão da gravação/publicação. Prévia em Canvas conferida; microfone/áudio/gravação no aparelho físico ainda pendentes.
+
 ## Chicken Panic 0.2 — Farm Escape — 2026-12-22
 - Corrida original vertical com personagem desenhada, percurso de 4.700 unidades em três zonas visuais, 16 obstáculos (buracos, feno, caixas e barris móveis), três dificuldades, mensagens de colisão e vitória. Tranquilo é o padrão.
 - Controle por toque e teclado, ou voz processada localmente; calibração de silêncio e fala confortável, sensibilidade, indicador de nível e detecção de pico com histerese (não pula repetidamente com som contínuo). Não exige gritos.

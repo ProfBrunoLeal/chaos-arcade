@@ -28,7 +28,7 @@ function highlights(duration,marks){
 function publication(info){
  if(info?.gameName==='Chicken Panic'){
   const won=info.outcome==='won',lost=info.outcome==='lost',distance=Number(info.distance)||0;
-  return {title:'Chicken Panic | '+(won?'A galinha escapou!':lost?'Pânico na fazenda!':'Até onde a galinha chega?')+' · '+distance+' pts',description:'Desafio Chicken Panic · '+(info.difficulty||'Corrida')+'\nDistância: '+distance+' / '+info.goal+' · Obstáculos superados: '+info.obstacles+'\nVocê conseguiria chegar mais longe?\n#ChickenPanic #ChaosArcade #Shorts'};
+  return {title:'Chicken Panic | '+(won?'A galinha escapou!':lost?'Pânico na fazenda!':'Até onde a galinha chega?')+' · '+distance+' pts',description:'Desafio Chicken Panic · '+(info.difficulty||'Corrida')+(info.stage?' · '+info.stage:'')+(info.player?' · Jogador '+info.player:'')+'\nDistância: '+distance+' / '+info.goal+' · Obstáculos superados: '+info.obstacles+'\nVocê conseguiria chegar mais longe?\n#ChickenPanic #ChaosArcade #Shorts'};
  }
 
  const roster=(info?.clubs||[]).map(c=>c.name||c.code),game=info?.gameName||'Football Battle',marble=game==='Marble Wars',duel=roster.length===2?roster.join(' × '):roster.length+(info?.kind==='marbles'?' bolinhas':info?.kind==='nations'?' seleções':' clubes');

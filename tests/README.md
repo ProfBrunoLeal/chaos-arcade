@@ -185,3 +185,14 @@ node tests/recorder-production.cjs
 ```
 
 Cinco distâncias de salto automatizado por dificuldade. Estratégias venceram em Tranquilo (5/5, 35,87 s), Desafio (2/5, 33,05 s) e Caos (2/5, 28,24 s), sem contagem regressiva. Também testa queda sem saltar, parada quando não há comando, calibração e histerese de voz simulada, metadados/clipes e compatibilidade do gravador. A prévia do canvas foi inspecionada; microfone físico e captura de vídeo/voz no aparelho real ainda não foram verificados.
+
+## Chicken Challenge (v0.3)
+
+```sh
+node tests/chicken-challenge.cjs
+node tests/chicken-panic.cjs
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+13 estratégias de salto em cada combinação de três fases e três dificuldades (117 tentativas; 74 vencedoras, ao menos uma por combinação). Validação de recordes antigos, desbloqueios, critérios de desempate, dois turnos no DOM simulado, reinício de duelo e sintetizador de efeitos. Abertura, cenas novas, personagens e resultado do duelo inspecionados em Canvas. Teste de áudio/microfone/gravação real ainda pendente.
