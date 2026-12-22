@@ -163,3 +163,15 @@ node tests/marble-wars.cjs
 | Copa do Mundo | 120 | 35,30 s | 59,98 s |
 
 Sem contagem regressiva. 348 corridas de regressão anteriores mantiveram os resultados; 668 corridas principais testadas ao todo. Teste manual em DOM simulado com dados gerados pelo código v0.8 verificou identidade dos checkpoints e histórico após carregar a v0.9 e iniciar o Mundial. Prévia em Canvas local inspecionada. Listas e competição são próprias do jogo, não oficiais. Gravação e voz no aparelho permanecem pendentes.
+
+## Marble Spectacle (v1.0)
+
+```sh
+node tests/marble-spectacle.cjs
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+Teste de isolamento: mesma semente em modos Espetáculo e clássico produz exatamente os mesmos vencedores, ordenação e tempos. Verifica marcação de largada, mudanças de liderança, setores, primeira chegada, todas as chegadas e pódio; síntese dos seis efeitos por Web Audio simulado, rota de áudio e fallback clássico. Production Studio verifica os novos clipes e limites do vídeo.
+
+Regressão completa: 668 corridas principais (180 livres originais, 168 de campeonatos anteriores, 80 livres internacionais e 240 de mundiais) com resultados idênticos à v0.9. Persistência e gravador simulado aprovados. Abertura de 40 participantes, corrida, liderança, chegada e pódio renderizados em Canvas local. Reprodução de áudio, gravação e narração no dispositivo real ainda pendentes.

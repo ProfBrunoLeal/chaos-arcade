@@ -7,10 +7,10 @@
 *{box-sizing:border-box}body{margin:0;background:#101019;color:#fff;font:16px system-ui;text-align:center}canvas{display:block;width:min(100%,405px);height:auto;margin:auto;background:#17243a}button,select{padding:10px;margin:4px;border-radius:8px;border:0;font-weight:600}a{color:#b49aff}body.clean #controls{display:none}#controls p{font-size:13px;color:#cbd5e1;margin:8px auto;max-width:600px}#capture-status{display:block}h2{margin:10px 0}#cup-panel{max-width:560px;margin:8px auto;text-align:left;padding:12px;background:#182235;border:1px solid #34465b;border-radius:10px}#cup-panel summary{color:#facc15;font-weight:700;cursor:pointer}#cup-bracket{white-space:pre-line;font-size:13px;line-height:1.6;margin-top:8px;color:#cbd5e1}#legends{max-width:560px;margin:8px auto;text-align:left;padding:12px;background:#182235;border:1px solid #34465b;border-radius:10px}#legends summary{color:#facc15;font-weight:700;cursor:pointer}#rank-list,#hall-list{white-space:pre-line;font-size:13px;line-height:1.65;color:#cbd5e1}#rank-list,#hall-list{max-height:300px;overflow:auto}#legend-storage{font-size:12px;color:#94a3b8}#cup-new{font-size:12px}
 </style>
 </head><body>
-<div id="controls"><a href="../../">← Chaos Arcade</a><h2>MARBLE WARS · v0.9 — Marble World</h2>
+<div id="controls"><a href="../../">← Chaos Arcade</a><h2>MARBLE WARS · v1.0 — Marble Spectacle</h2>
 <select id="mode" aria-label="Participantes"><option value="fair">Clássico Carioca • 4 clubes</option><option value="national">Brasil • 20 clubes</option><option value="massive">Maratona • 40 bolinhas</option><option value="worldclubs">Clubes do mundo • 32 clubes</option><option value="nations">Seleções • 32 países</option><option value="clubworld">Mundial de clubes • 32 clubes</option><option value="worldcup">Copa do Mundo • 32 seleções</option><option value="cup20">Campeonato • 20 clubes</option><option value="cup40">Campeonato • 40 bolinhas</option><option value="script">Humor roteirizado • Botafogo / Flamengo</option></select>
 <select id="course" aria-label="Pista"><option value="gears">Engrenagens</option><option value="pinball">Pinball</option><option value="maze">Labirinto móvel</option><option value="factory">Fábrica do Caos</option><option value="random">Aleatória</option></select>
-<button id="start">Nova corrida</button><button id="capture">Gravar partida</button><button id="audio">Som: OFF</button><button id="clean">Ocultar menus</button><p>Toque na pista para mostrar os menus. O modo humor tem resultado predeterminado; os demais usam física. As listas internacionais e o formato da Copa são próprios do jogo.</p><details id="cup-panel" hidden><summary id="cup-summary">Campeonato</summary><div id="cup-bracket"></div><button id="cup-new">Recomeçar campeonato</button></details><details id="legends"><summary>🏆 Marble Legends · Histórico e ranking</summary><p id="legend-storage" role="status"></p><select id="rank-mode" aria-label="Filtrar ranking"><option value="cup20">20 clubes</option><option value="cup40">40 bolinhas</option><option value="clubworld">Mundial de clubes</option><option value="worldcup">Copa do Mundo</option></select><h3>Ranking de títulos</h3><div id="rank-list"></div><h3>Galeria dos campeões</h3><div id="hall-list"></div></details><div id="capture-status" aria-live="polite"></div></div>
+<button id="start">Nova corrida</button><button id="capture">Gravar partida</button><button id="spectacle" aria-pressed="true">Espetáculo: ON</button><button id="audio">Som: OFF</button><button id="clean">Ocultar menus</button><p>Toque na pista para mostrar os menus. O modo humor tem resultado predeterminado; os demais usam física. As listas internacionais e o formato da Copa são próprios do jogo.</p><details id="cup-panel" hidden><summary id="cup-summary">Campeonato</summary><div id="cup-bracket"></div><button id="cup-new">Recomeçar campeonato</button></details><details id="legends"><summary>🏆 Marble Legends · Histórico e ranking</summary><p id="legend-storage" role="status"></p><select id="rank-mode" aria-label="Filtrar ranking"><option value="cup20">20 clubes</option><option value="cup40">40 bolinhas</option><option value="clubworld">Mundial de clubes</option><option value="worldcup">Copa do Mundo</option></select><h3>Ranking de títulos</h3><div id="rank-list"></div><h3>Galeria dos campeões</h3><div id="hall-list"></div></details><div id="capture-status" aria-live="polite"></div></div>
 <canvas id="c" width="405" height="720" aria-label="Corrida de Marble Wars"></canvas>
 <script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),mode=document.querySelector('#mode'),courseChoice=document.querySelector('#course');
@@ -104,7 +104,34 @@ function drawMachine(m){
 }
 function contrast(hex){let s=hex.slice(1);if(s.length===3)s=s.split('').map(x=>x+x).join('');let rgb=[0,2,4].map(k=>parseInt(s.slice(k,k+2),16));return(rgb[0]*.299+rgb[1]*.587+rgb[2]*.114)>150?'#101827':'#fff'}
 function badge(x,y,r,a){g.save();g.translate(x,y);const primary=a[2],secondary=a[3],grad=g.createRadialGradient(-r*.35,-r*.45,1,0,0,r);grad.addColorStop(0,'#fff');grad.addColorStop(.3,primary);grad.addColorStop(1,'#080810');g.fillStyle=grad;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();g.strokeStyle=secondary;g.lineWidth=1.5;g.stroke();g.fillStyle=primary;g.beginPath();g.arc(0,0,r*.74,0,Math.PI*2);g.fill();g.fillStyle=contrast(primary);g.font='bold '+Math.max(7,Math.round(r*.68))+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(a[0],0,0);g.restore()}
-let sound=null;
+let sound=null,spectacle=true,director={};
+function resetDirector(){director={leader:null,candidate:null,candidateSince:0,nextSample:0,lastLead:-10,lastClose:-10,sector:0,banner:'',bannerUntil:0,finishHold:0}}
+function marbleSound(ctx,destination,event){
+ const notes={launch:[[440,0,.10],[660,.10,.13],[880,.22,.26]],lead:[[520,0,.09],[780,.08,.14]],close:[[330,0,.10],[330,.14,.10]],winner:[[523,0,.16],[659,.14,.17],[784,.28,.19],[1047,.45,.34]],arrival:[[660,0,.10]],podium:[[392,0,.12],[523,.12,.14],[659,.26,.16],[784,.40,.35]]}[event]||[];
+ for(const [freq,offset,duration] of notes){const at=ctx.currentTime+offset,o=ctx.createOscillator(),gain=ctx.createGain();o.type=event==='close'?'triangle':'sine';o.frequency.setValueAtTime(freq,at);gain.gain.setValueAtTime(.001,at);gain.gain.exponentialRampToValueAtTime(.065,at+.018);gain.gain.exponentialRampToValueAtTime(.001,at+duration);o.connect(gain);gain.connect(destination);o.start(at);o.stop(at+duration+.01)}
+}
+window.chaosStadiumSound=marbleSound;
+function raceSound(event,fallback){
+ if(!spectacle){if(fallback)beep(fallback);return}
+ window.chaosRecorderStadium?.(event);
+ if(sound)try{marbleSound(sound,sound.destination,event)}catch(e){}
+}
+function cue(label){director.banner=label;director.bannerUntil=clock+2.2}
+function raceEvent(type,data,label,event){window.chaosRecorderMark?.(type,data);if(label)cue(label);if(event)raceSound(event)}
+function updateDirector(){
+ if(script||finish.length||clock<director.nextSample)return;
+ director.nextSample=clock+.2;
+ const live=balls.filter(b=>!b.done).sort((a,b)=>b.y-a.y),a=live[0],b=live[1];if(!a||!b)return;
+ const sec=Math.min(2,Math.floor(a.y/(H/3)));
+ if(sec>director.sector){director.sector=sec;raceEvent('sector',{sector:sec+1},sectionNames[course][sec])}
+ if(a.a[0]!==director.candidate){director.candidate=a.a[0];director.candidateSince=clock}
+ else if(clock-director.candidateSince>=.35&&director.leader!==a.a[0]){
+  const previous=director.leader;director.leader=a.a[0];
+  if(previous&&clock>3&&clock-director.lastLead>=3){director.lastLead=clock;raceEvent('overtake',{club:a.a[0],previous},'NOVA LIDERANÇA · '+a.a[0],'lead')}
+ }
+ if(a.y>H*.74&&a.y-b.y<42&&clock-director.lastClose>5){director.lastClose=clock;raceEvent('close-race',{first:a.a[0],second:b.a[0]},'RETA FINAL · DISPUTA ACIRRADA','close')}
+}
+
 function beep(freq=440){window.chaosRecorderTone?.(freq);if(!sound)return;try{let o=sound.createOscillator(),v=sound.createGain();o.frequency.value=freq;v.gain.setValueAtTime(.035,sound.currentTime);v.gain.exponentialRampToValueAtTime(.001,sound.currentTime+.12);o.connect(v);v.connect(sound.destination);o.start();o.stop(sound.currentTime+.13)}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const LEGEND_KEY='chaos-marble-legends-v1',cupModes=['cup20','cup40','clubworld','worldcup'],validModes=['fair','national','massive','worldclubs','nations',...cupModes,'script'];
@@ -178,7 +205,7 @@ function recordCup(t){
  if(!cupHistory.some(h=>h.id===t.id))cupHistory.push(unpackCup(packCup(t),t.mode));
 }
 function restoreHeat(h){
- course=h.course;pegs=buildTrack(course);machines=buildMachines(course);clock=h.times[h.times.length-1];cam=H-430;ready=0;active=true;celebration=4;
+ resetDirector();course=h.course;pegs=buildTrack(course);machines=buildMachines(course);clock=h.times[h.times.length-1];cam=H-430;ready=0;active=true;celebration=4;
  R=h.roster.length>4?12:15;
  finish=h.result.map((a,i)=>({a,x:CX,y:H,vx:0,vy:0,done:true,i,peak:H,stalled:0,at:h.times[i]}));balls=finish.slice();
  const fade=Math.max(0,Math.min(1,((balls.length===4?47:50)-clock)/8));
@@ -223,7 +250,7 @@ function reset(start=true){
  let list=tournament?tournament.heats[tournament.index].roster.slice():m==='massive'?numbered.slice():m==='worldclubs'?worldClubs.slice():m==='nations'?nations.slice():teams.slice(0,m==='national'?20:4);if(!script)shuffle(list);
  course=courseChoice.value==='random'?Object.keys(courseNames)[Math.floor(Math.random()*Object.keys(courseNames).length)]:(courseNames[courseChoice.value]?courseChoice.value:'gears');pegs=buildTrack(course);machines=buildMachines(course);for(const m of machines)updateMachine(m,0,1,0);
  const n=list.length,cols=n>=32?8:n===20?5:tournament?Math.min(n,5):4,spacing=n>=32?45:n===20||cols===5?76:90;
- R=n>=32?8.5:n===20?11:tournament&&n>4?12:15;clock=0;cam=0;finish=[];ready=3;active=start;celebration=0;
+ R=n>=32?8.5:n===20?11:tournament&&n>4?12:15;clock=0;cam=0;finish=[];ready=3;active=start;celebration=0;resetDirector();
  balls=list.map((a,i)=>({a,x:CX+(i%cols-(cols-1)/2)*spacing,y:45+Math.floor(i/cols)*27,vx:(Math.random()-.5)*45,vy:0,done:false,i,peak:0,stalled:0,at:null}));saveLegends();refreshCup();refreshLegends();
 }
 function leaderY(){let live=balls.filter(b=>!b.done);return live.length?Math.max(...live.map(b=>b.y)):H}
@@ -234,10 +261,10 @@ function bounce(b,p){
 function collide(a,b){
  let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<2*R){let nx=dx/d,ny=dy/d,o=(2*R-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;let q=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(q>0){a.vx-=q*nx;a.vy-=q*ny;b.vx+=q*nx;b.vy+=q*ny}}
 }
-function finishBall(b){b.y=H;b.done=true;b.at=clock;finish.push(b);window.chaosRecorderMark?.('finish',{club:b.a[0],position:finish.length});if(finish.length===1){window.chaosRecorderMark?.('champion',{club:b.a[0]});beep(880)}else if(finish.length<=5)beep(500+finish.length*70);if(finish.length===balls.length)completeHeat()}
+function finishBall(b){b.y=H;b.done=true;b.at=clock;finish.push(b);window.chaosRecorderMark?.('finish',{club:b.a[0],position:finish.length});if(finish.length===1){window.chaosRecorderMark?.('champion',{club:b.a[0]});director.finishHold=clock+2;director.banner='';raceSound('winner',880)}else if(finish.length<=5)raceSound('arrival',500+finish.length*70);if(finish.length===balls.length){completeHeat();raceEvent('podium',{winner:finish[0].a[0],total:finish.length},'', 'podium')}}
 function step(dt){
  if(!active)return;if(finish.length===balls.length){celebration=Math.min(4,celebration+dt);return}
- if(ready>0){ready=Math.max(0,ready-dt);if(ready===0){beep(740);window.chaosRecorderMark?.('kickoff')}return}
+ if(ready>0){ready=Math.max(0,ready-dt);if(ready===0){raceSound('launch',740);window.chaosRecorderMark?.('kickoff')}return}
  clock+=dt;const fade=Math.max(0,Math.min(1,((balls.length===4?47:50)-clock)/8));
  for(const p of pegs){p.x=p.baseX+p.amp*Math.sin(clock*p.speed+p.phase);p.vx=p.amp*p.speed*Math.cos(clock*p.speed+p.phase);p.r=p.baseR*fade}
  for(const m of machines)updateMachine(m,clock,fade,dt);
@@ -259,7 +286,7 @@ function step(dt){
   if(b.y>=H)finishBall(b)
  }
  if(!script)for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){let a=balls[i],b=balls[j];if(!a.done&&!b.done)collide(a,b)}
- const target=Math.max(0,Math.min(H-430,leaderY()-300));cam+=(target-cam)*Math.min(1,dt*4)
+ updateDirector();const focus=spectacle&&clock<director.finishHold?H:leaderY();const target=Math.max(0,Math.min(H-430,focus-300));cam+=(target-cam)*Math.min(1,dt*4)
 }
 function text(s,x,y,size=15,color='#fff',align='left'){g.fillStyle=color;g.font='bold '+size+'px system-ui';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
 function fit(s,x,y,width,size=20,color='#fff',align='center'){g.font='bold '+size+'px system-ui';while(size>10&&g.measureText(s).width>width)g.font='bold '+(--size)+'px system-ui';text(s,x,y,size,color,align)}
@@ -267,15 +294,16 @@ function drawPeg(p){g.save();g.translate(p.x,p.y);g.fillStyle=p.type==='gear'?'#
 function draw(){
  const bg=g.createLinearGradient(0,0,405,720);bg.addColorStop(0,'#152740');bg.addColorStop(1,'#09121f');g.fillStyle=bg;g.fillRect(0,0,405,720);
  g.save();g.beginPath();g.rect(0,110,405,540);g.clip();g.translate(0,110-cam);
- for(let i=0;i<3;i++){g.fillStyle=['#24394d','#203e42','#343047'][i];g.fillRect(LEFT,i*H/3,RIGHT-LEFT,H/3)}
+ for(let i=0;i<3;i++){g.fillStyle=(spectacle?['#122b40','#123b3b','#292545']:['#24394d','#203e42','#343047'])[i];g.fillRect(LEFT,i*H/3,RIGHT-LEFT,H/3)}
  for(let y=Math.max(0,Math.floor(cam/100)*100);y<Math.min(H+100,cam+560);y+=100){g.strokeStyle='#ffffff12';g.beginPath();g.moveTo(LEFT,y);g.lineTo(RIGHT,y);g.stroke();text(Math.round(y/H*100)+'%',RIGHT-8,y+13,10,'#a0b0c3','right')}
- g.strokeStyle='#91b7cc';g.lineWidth=3;g.beginPath();g.moveTo(LEFT,0);g.lineTo(LEFT,H+30);g.moveTo(RIGHT,0);g.lineTo(RIGHT,H+30);g.stroke();
+ g.strokeStyle=spectacle?'#38bdf8':'#91b7cc';g.lineWidth=3;g.beginPath();g.moveTo(LEFT,0);g.lineTo(LEFT,H+30);g.moveTo(RIGHT,0);g.lineTo(RIGHT,H+30);g.stroke();
  for(let i=1;i<=2;i++){let y=i*H/3;g.fillStyle='#0d192b';g.fillRect(LEFT,y,RIGHT-LEFT,26);text(sectionNames[course][i],CX,y+13,13,'#facc15','center')}
  if(!script)for(const p of pegs)if(p.r>0&&p.y>cam-35&&p.y<cam+580)drawPeg(p);
  if(!script)for(const m of machines)if(m.y>cam-170&&m.y<cam+670)drawMachine(m);
+ if(spectacle){g.fillStyle='#facc1518';g.fillRect(LEFT,H-85,RIGHT-LEFT,85);g.fillStyle='#facc15';g.fillRect(LEFT,H-3,RIGHT-LEFT,3)}
  for(let i=0;i<19;i++){g.fillStyle=i%2?'#fff':'#111';g.fillRect(LEFT+i*20,H,20,12)}
- for(const b of balls){if(b.done||b.y<cam-40||b.y>cam+580)continue;if(active&&ready<=0){g.strokeStyle=b.a[3];g.globalAlpha=.24;g.lineWidth=R*.6;g.beginPath();g.moveTo(b.x-b.vx*.07,b.y-b.vy*.07);g.lineTo(b.x,b.y);g.stroke();g.globalAlpha=1}badge(b.x,b.y,R,b.a)}
- g.restore();g.fillStyle='#101827';g.fillRect(0,0,405,110);g.fillRect(0,650,405,70);
+ for(const b of balls){if(b.done||b.y<cam-40||b.y>cam+580)continue;if(active&&ready<=0){g.strokeStyle=b.a[3];g.globalAlpha=.24;g.lineWidth=R*.6;g.beginPath();g.moveTo(b.x-b.vx*.07,b.y-b.vy*.07);g.lineTo(b.x,b.y);g.stroke();g.globalAlpha=1}if(spectacle&&!finish.length&&b.a[0]===director.leader){g.strokeStyle='#facc15';g.lineWidth=2;g.beginPath();g.arc(b.x,b.y,R+4,0,Math.PI*2);g.stroke()}badge(b.x,b.y,R,b.a)}
+ g.restore();g.fillStyle='#101827';g.fillRect(0,0,405,110);g.fillRect(0,650,405,70);if(spectacle){const bar=g.createLinearGradient(0,0,405,0);bar.addColorStop(0,'#38bdf8');bar.addColorStop(.55,'#b49aff');bar.addColorStop(1,'#facc15');g.fillStyle=bar;g.fillRect(0,0,405,4);g.fillRect(0,107,405,3);g.fillRect(0,650,405,2)}
  text(tournament?(worldModes.includes(tournament.mode)?modeLabels[tournament.mode].toUpperCase():'CHAOS ARCADE')+' · '+cupStage():mode.value==='worldclubs'?'CHAOS ARCADE · CLUBES DO MUNDO':mode.value==='nations'?'CHAOS ARCADE · SELEÇÕES':'CHAOS ARCADE',12,15,10,'#b49aff');text('MARBLE WARS',12,35,25);text(script?'HUMOR · RESULTADO ROTEIRIZADO':courseNames[course].toUpperCase()+' · '+balls.length+' PARTICIPANTES',12,57,12,script?'#facc15':'#b9d4e7');
  const order=[...finish,...balls.filter(b=>!b.done).sort((a,b)=>b.y-a.y)];
  order.slice(0,4).forEach((b,i)=>{g.fillStyle='#26374a';g.fillRect(10+i*99,70,94,29);badge(29+i*99,84.5,11,b.a);text((i+1)+' '+b.a[0],44+i*99,85,12,i===0?'#facc15':'#fff')});
@@ -283,7 +311,15 @@ function draw(){
  g.fillStyle='#334155';g.fillRect(12,684,381,5);g.fillStyle='#4ade80';g.fillRect(12,684,381*(finish.length?1:Math.min(1,leaderY()/H)),5);
  text(finish.length?'LÍDER: '+finish[0].a[1]:script?'SIMULAÇÃO HUMORÍSTICA':sectionNames[course][stage()],12,703,12,'#facc15');
  if(clock>=42&&finish.length<balls.length&&!script)text('RETA FINAL',393,703,11,'#4ade80','right');
- if(!active||ready>0){g.fillStyle='#0b1725ed';g.fillRect(18,238,369,205);g.strokeStyle='#e6b94c';g.strokeRect(18,238,369,205);text(tournament?cupStage():course==='factory'?'CHAOS FACTORY':'GRAVITY RUSH',CX,262,24,'#facc15','center');text(balls.length+' PARTICIPANTES'+(tournament&&tournament.heats[tournament.index].qualify?' · '+tournament.heats[tournament.index].qualify+' VAGAS':''),CX,293,15,'#e2e8f0','center');const sample=balls.slice(0,Math.min(8,balls.length));sample.forEach((b,i)=>badge(CX+(i-(sample.length-1)/2)*(sample.length>4?43:70),341,sample.length>4?17:27,b.a));text(active?'LARGADA EM '+Math.ceil(ready):'TOQUE EM INICIAR OU GRAVAR',CX,410,active?26:14,'#facc15','center')}
+ if(!active||ready>0){
+  if(!spectacle){g.fillStyle='#0b1725ed';g.fillRect(18,238,369,205);g.strokeStyle='#e6b94c';g.strokeRect(18,238,369,205);text(tournament?cupStage():course==='factory'?'CHAOS FACTORY':'GRAVITY RUSH',CX,262,24,'#facc15','center');text(balls.length+' PARTICIPANTES'+(tournament&&tournament.heats[tournament.index].qualify?' · '+tournament.heats[tournament.index].qualify+' VAGAS':''),CX,293,15,'#e2e8f0','center');const sample=balls.slice(0,Math.min(8,balls.length));sample.forEach((b,i)=>badge(CX+(i-(sample.length-1)/2)*(sample.length>4?43:70),341,sample.length>4?17:27,b.a));text(active?'LARGADA EM '+Math.ceil(ready):'TOQUE EM INICIAR OU GRAVAR',CX,410,active?26:14,'#facc15','center')}
+  else{g.fillStyle='#0a1425f5';g.fillRect(18,218,369,246);g.strokeStyle='#e6b94c';g.lineWidth=2;g.strokeRect(18,218,369,246);text(tournament?cupStage():course==='factory'?'CHAOS FACTORY':'MARBLE WARS',CX,245,23,'#facc15','center');text(balls.length+' PARTICIPANTES'+(tournament&&tournament.heats[tournament.index].qualify?' · '+tournament.heats[tournament.index].qualify+' VAGAS':''),CX,274,15,'#e2e8f0','center');
+   const n=balls.length,cols=n>20?10:n>10?10:n>4?n:4,rows=Math.ceil(n/cols),dx=Math.min(72,340/cols),r=n>20?13:n>10?15:n>4?Math.min(18,dx*.42):27;
+   balls.forEach((b,i)=>{const row=Math.floor(i/cols),items=Math.min(cols,n-row*cols);badge(CX+(i%cols-(items-1)/2)*dx,345+(row-(rows-1)/2)*30,r,b.a)});
+   text(active?'LARGADA EM '+Math.ceil(ready):'TOQUE EM INICIAR OU GRAVAR',CX,438,active?26:14,'#facc15','center');
+  }
+ }
+ if(spectacle&&active&&ready===0&&finish.length<balls.length&&director.banner&&clock<director.bannerUntil){g.fillStyle='#071322e8';g.fillRect(14,604,377,34);g.fillStyle='#facc15';g.fillRect(14,604,4,34);fit(director.banner,CX,621,350,15,'#facc15')}
  if(finish.length&&finish.length<balls.length&&clock-finish[0].at<2){g.fillStyle='#17263bed';g.fillRect(21,510,363,47);text('1º LUGAR',35,526,12,'#facc15');fit(finish[0].a[1],35,544,330,20,'#fff','left')}
  if(finish.length===balls.length&&finish.length){g.fillStyle='#0b1725f7';g.fillRect(15,175,375,390);g.strokeStyle='#e7c470';g.lineWidth=2;g.strokeRect(15,175,375,390);for(let i=0;i<32;i++){g.globalAlpha=Math.max(0,1-celebration/4)*.75;g.fillStyle=['#facc15','#4ade80','#a78bfa'][i%3];g.fillRect(22+(i*83)%360,181+(i*37+celebration*65)%375,3,6)}g.globalAlpha=1;text(tournament?(tournament.champion?'🏆 CAMPEÃO':'VENCEDOR DA BATERIA'):'🏆 VENCEDOR',CX,210,tournament&&!tournament.champion?20:24,'#facc15','center');badge(CX,274,39,finish[0].a);fit(finish[0].a[1],CX,328,345,24,'#fff');text('Tempo do vencedor: '+finish[0].at.toFixed(1)+' s',CX,354,14,'#facc15','center');for(let i=1;i<Math.min(5,finish.length);i++){let b=finish[i],y=388+(i-1)*38;badge(54,y,13,b.a);fit((i+1)+'º '+b.a[1],76,y,235,16,'#e2e8f0','left');text(b.at.toFixed(1)+' s',366,y,13,'#cbd5e1','right')}if(tournament&&tournament.heats[tournament.index].qualify)text('CLASSIFICADOS: '+finish.slice(0,tournament.heats[tournament.index].qualify).map(b=>b.a[0]).join(' · '),CX,530,12,'#4ade80','center');text('Todos chegaram · '+clock.toFixed(1)+' s',CX,550,12,'#94a3b8','center')}
 }
@@ -296,9 +332,10 @@ document.querySelector('#cup-new').onclick=()=>{if(!tournament||document.querySe
 mode.onchange=()=>{if(document.querySelector('#start').disabled){mode.value=selectedMode;return}selectedMode=mode.value;if(cupModes.includes(mode.value))document.querySelector('#rank-mode').value=mode.value;reset(false)};
 courseChoice.onchange=()=>{if(document.querySelector('#start').disabled){courseChoice.value=selectedCourse;return}selectedCourse=courseChoice.value;reset(false)};
 document.querySelector('#clean').onclick=()=>document.body.classList.add('clean');c.onclick=()=>document.body.classList.remove('clean');
+document.querySelector('#spectacle').onclick=()=>{spectacle=!spectacle;const b=document.querySelector('#spectacle');b.textContent='Espetáculo: '+(spectacle?'ON':'OFF');b.setAttribute?.('aria-pressed',String(spectacle))};
 document.querySelector('#audio').onclick=async()=>{const b=document.querySelector('#audio');try{if(sound){await sound.close();sound=null;b.textContent='Som: OFF'}else{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();sound=new Audio();await sound.resume();b.textContent='Som: ON'}}catch(e){sound=null;b.textContent='Som indisponível'}};
 window.chaosProductionInfo=()=>({gameName:'Marble Wars',kind:['massive','cup40'].includes(mode.value)?'marbles':['nations','worldcup'].includes(mode.value)?'nations':'clubs',competition:worldModes.includes(mode.value)?modeLabels[mode.value]:undefined,stage:cupStage()||undefined,scripted:script,clubs:balls.map(b=>({code:b.a[0],name:b.a[1]})),arena:courseNames[course],winner:finish[0]?{code:finish[0].a[0],name:finish[0].a[1]}:null,vice:finish[1]?{code:finish[1].a[0],name:finish[1].a[1]}:null});
 if(cupModes.includes(mode.value))document.querySelector('#rank-mode').value=mode.value;reset(false);requestAnimationFrame(loop)
 </script>
-<script src="../../engine/production.js?v=1.3"></script><script src="../../engine/recorder.js?v=1.0"></script>
+<script src="../../engine/production.js?v=1.4"></script><script src="../../engine/recorder.js?v=1.0"></script>
 </body></html>

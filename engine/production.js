@@ -15,6 +15,10 @@ function highlights(duration,marks){
   let best=null;for(const e of eliminations){const count=eliminations.filter(m=>m.at>=e.at&&m.at<=e.at+12).length;if(!best||count>best.count)best={at:e.at,count}}
   push('action',eliminations.some(m=>m.type==='finish')?'Sequência de chegadas':'Sequência de eliminações',best.at-2,best.at+16);
  }
+ const close=marks.slice().reverse().find(m=>m.type==='close-race'),lead=marks.filter(m=>m.type==='overtake'),podium=marks.slice().reverse().find(m=>m.type==='podium');
+ if(close)push('close','Disputa acirrada',close.at-7,close.at+9);
+ if(lead.length){const best=lead.reduce((a,b)=>lead.filter(m=>Math.abs(m.at-b.at)<=6).length>lead.filter(m=>Math.abs(m.at-a.at)<=6).length?b:a,lead[0]);push('lead','Trocas de liderança',best.at-6,best.at+10)}
+ if(podium)push('podium','Pódio e resultado',podium.at-5,podium.at+3);
  push('intro','Abertura',0,Math.min(8,d));
  return result;
 }

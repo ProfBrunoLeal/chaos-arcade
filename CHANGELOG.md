@@ -1,5 +1,11 @@
 # Histórico
 
+## Marble Wars 1.0 — Marble Spectacle — 2026-12-22
+- Modo Espetáculo opcional: abertura com todos os participantes (até 40), trilhos iluminados, destaque do líder, avisos de mudança de liderança e disputa apertada, câmera suave com breve retenção na chegada do vencedor. Modo clássico preservado; efeitos não alteram a física.
+- Seis efeitos sonoros originais sintetizados (largada, troca de líder, disputa apertada, vencedor, chegada e pódio), áudio local opcional e rota de mixagem do gravador já existente. Não são gravações de ambiente real.
+- Production Studio sugere também trocas de liderança, disputa acirrada e pódio, com marcadores baseados em eventos efetivos da corrida e exportação local quando suportada.
+- 668 corridas principais de regressão mantiveram os resultados da v0.9. Testes adicionais de física idêntica com Espetáculo ON/OFF, eventos, síntese de áudio, rota de efeitos, sugestões de clipe e persistência aprovados. Prévia em Canvas inspecionada. Gravação real, áudio e voz no aparelho permanecem pendentes.
+
 ## Marble Wars 0.9 — Marble World — 2026-12-21
 - Catálogos temáticos de 32 clubes internacionais (incluindo Botafogo, Flamengo, Palmeiras e Fluminense) e 32 seleções nacionais, com marcadores de cores originais e corridas livres de 32 participantes. Listas próprias do jogo, não oficiais.
 - Mundial de clubes e Copa do Mundo originais: oito grupos de quatro, quatro quartas de final, duas semifinais e grande final de quatro participantes; dois classificados por bateria antes da final. 15 corridas por torneio.
