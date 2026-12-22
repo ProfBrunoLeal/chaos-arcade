@@ -196,3 +196,15 @@ node tests/recorder-production.cjs
 ```
 
 13 estratégias de salto em cada combinação de três fases e três dificuldades (117 tentativas; 74 vencedoras, ao menos uma por combinação). Validação de recordes antigos, desbloqueios, critérios de desempate, dois turnos no DOM simulado, reinício de duelo e sintetizador de efeitos. Abertura, cenas novas, personagens e resultado do duelo inspecionados em Canvas. Teste de áudio/microfone/gravação real ainda pendente.
+
+## Endless Panic (v0.4)
+
+```sh
+node tests/chicken-endless.cjs
+node tests/chicken-challenge.cjs
+node tests/chicken-panic.cjs
+node tests/production.cjs
+node tests/recorder-production.cjs
+```
+
+12 sementes em cada uma das três dificuldades (36 casos); 102 tentativas automatizadas no total, com pelo menos uma estratégia chegando a 15.000 unidades em cada caso. Nos 36 melhores percursos, 252 chefões superados, surpresas reveladas e máximo de seis obstáculos ativos. Validados gerador determinístico, mesma semente nos dois turnos, encerramento manual, dados de recorde e sugestões de melhores momentos. As 117 tentativas das fases fixas mantiveram os resultados anteriores. Prévia em Canvas conferida. O teste de áudio, microfone e gravação reais continua pendente.

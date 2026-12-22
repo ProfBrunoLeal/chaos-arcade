@@ -1,5 +1,11 @@
 # Histórico
 
+## Chicken Panic 0.4 — Endless Panic — 2026-12-22
+- Fuga Infinita com geração procedural por semente, obstáculos surpresa revelados com antecedência, cenários alternados, níveis por chefão e espaçamento progressivamente menor (com limite de segurança da jogabilidade). Sem linha de chegada; botão para encerrar e registrar distância.
+- Chefões móveis Trator Rabugento, Espantalho Saltitante e Galo Guardião, a cada sete obstáculos, com movimentos distintos, aviso visual, efeitos e registro de superação. Recordes independentes por dificuldade no modo infinito, incluindo quantidade máxima de chefões.
+- Duelo infinito usa mesma semente e dificuldade nos dois turnos; ganha o maior percurso. Recordes das fases fixas, personagens e gravação preservados. Sugestões de clipes de chefão e surpresa; gravação continua limitada pelo gravador (90 s por padrão).
+- 36 casos (12 sementes por dificuldade), 102 tentativas de estratégia, todos alcançaram 15.000 unidades na melhor tentativa, 252 chefões superados nesses percursos e máximo de seis obstáculos ativos. Testes de encerrar, recorde e igualdade de semente, regressão das 117 tentativas de fases fixas, produção e gravador aprovados. Microfone, áudio e gravação reais ainda pendentes.
+
 ## Chicken Panic 0.3 — Chicken Challenge — 2026-12-22
 - Três fases independentes: Fuga da Fazenda (16 obstáculos), Celeiro Maluco (13) e Pântano Misterioso (14), com cenários próprios, troncos/pedras e três dificuldades em todas. Recordes anteriores da fazenda preservados; progresso salvo por fase/dificuldade no navegador.
 - Quatro personagens cosméticos: Galinha Clássica, Douradinha (2.400 unidades), Ninja Penosa (uma vitória) e Galo Rebelde (três vitórias). Seleção salva; nenhum altera a física.
