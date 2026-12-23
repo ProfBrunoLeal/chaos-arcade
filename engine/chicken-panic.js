@@ -48,7 +48,7 @@ function step(s,dt,controls={}){
  if(controls.jump&&s.grounded){s.grounded=false;s.vy=-cfg.jump*(s.clock<s.boostUntil?1.18:1);s.jumps++;s.events.push({type:'jump',x:s.x})}
  const speed=s.grounded?(controls.walk?cfg.speed:0):cfg.air;
  const prevY=s.y;s.x+=speed*dt;extend(s);
- while(s.x+(s.clock<s.magnetUntil?45:10)>=s.nextCoin){s.coins++;s.nextCoin+=120;s.events.push({type:'coin',x:s.x});if(s.coins%15===0){s.shield=1;s.events.push({type:'power',name:'Escudo'})}else if(s.coins%15===5){s.boostUntil=s.clock+5;s.events.push({type:'power',name:'Superpulo'})}else if(s.coins%15===10){s.magnetUntil=s.clock+8;s.events.push({type:'power',name:'Ímã'})}}
+ while((s.goal===null||s.nextCoin<=s.goal)&&s.x+(s.clock<s.magnetUntil?45:10)>=s.nextCoin){s.coins++;s.nextCoin+=120;s.events.push({type:'coin',x:s.x});if(s.coins%15===0){s.shield=1;s.events.push({type:'power',name:'Escudo'})}else if(s.coins%15===5){s.boostUntil=s.clock+5;s.events.push({type:'power',name:'Superpulo'})}else if(s.coins%15===10){s.magnetUntil=s.clock+8;s.events.push({type:'power',name:'Ímã'})}}
  const pit=s.obstacles.some(o=>o.type==='pit'&&s.x>o.x+2&&s.x<o.x+o.w-2);
  if(s.grounded&&pit)s.grounded=false;
  if(!s.grounded){s.vy+=cfg.gravity*dt;s.y+=s.vy*dt;if(!pit&&prevY<=0&&s.y>=0&&s.vy>=0){s.y=0;s.vy=0;s.grounded=true}}
@@ -59,7 +59,7 @@ function step(s,dt,controls={}){
   if(!s.passed.has(o.i)&&s.x>x+o.w+24){s.passed.add(o.i);s.cleared++;s.events.push({type:'clear',obstacle:o.type,x:s.x});if(o.type==='boss'){s.bosses++;s.events.push({type:'boss-clear',name:o.boss.name,bosses:s.bosses,x:s.x})}}
  }
  if(s.y>110){end(s,'Caiu no buraco!');return}
- if(s.stage==='endless'){s.obstacles=s.obstacles.filter(o=>{if(o.x+o.w<s.x-240){s.passed.delete(o.i);return false}return true})}else if(s.x>=s.goal){s.x=s.goal;end(s,'vitória')}
+ if(s.stage==='endless'){s.obstacles=s.obstacles.filter(o=>{if(o.x+o.w<s.x-240){s.passed.delete(o.i);s.ignored.delete(o.i);return false}return true})}else if(s.x>=s.goal){s.x=s.goal;end(s,'vitória')}
 }
 function voiceController(){let baseline=.008,reference=.055,filtered=0,latched=false;return {
  calibrateSilence(samples){const a=samples.filter(Number.isFinite).sort((x,y)=>x-y);if(a.length)baseline=clamp(a[Math.floor((a.length-1)*.8)],.001,.18);reference=Math.max(reference,baseline+.03);filtered=0;latched=false;return baseline},
