@@ -27,14 +27,14 @@ function extend(s){
 }
 const skins={classic:{label:'Galinha Clássica',body:'#fff8e1',wing:'#e8dfc5',head:'#fff9e9',crest:'#ef4444',need:'Disponível desde o início'},gold:{label:'Douradinha',body:'#ffd34d',wing:'#e9a820',head:'#ffe782',crest:'#d95b33',need:'Chegue a 2.400 unidades'},ninja:{label:'Ninja Penosa',body:'#313c58',wing:'#19213a',head:'#4a5574',crest:'#8b5cf6',need:'Vença 1 fase'},rebel:{label:'Galo Rebelde',body:'#d22f5c',wing:'#8b1f50',head:'#f5a1b8',crest:'#facc15',need:'Vença 3 fases'}};
 function recordKey(stage,difficulty){return stage==='farm'?difficulty:stage+':'+difficulty}
-function updateRecord(records,s){const k=recordKey(s.stage,s.difficulty),old=records[k]||{},r={distance:Math.max(Number(old.distance)||0,Math.floor(s.x)),wins:Number(old.wins)||0};if(Number.isFinite(old.time)&&old.time>0)r.time=old.time;if(s.state==='won'){r.wins++;r.time=Math.min(r.time||Infinity,s.clock)}if(s.stage==='endless')r.bosses=Math.max(Number(old.bosses)||0,s.bosses||0);records[k]=r;return r}
+function updateRecord(records,s){const k=recordKey(s.stage,s.difficulty),old=records[k]||{},r={distance:Math.max(Number(old.distance)||0,Math.floor(s.x)),wins:Number(old.wins)||0};if(Number.isFinite(old.time)&&old.time>0)r.time=old.time;if(s.state==='won'){r.wins++;r.time=Math.min(r.time||Infinity,s.clock)}if(s.stage==='endless')r.bosses=Math.max(Number(old.bosses)||0,s.bosses||0);r.coins=(Number(old.coins)||0)+(s.coins||0);records[k]=r;return r}
 function unlocked(records){let distance=0,wins=0;for(const [k,r] of Object.entries(records||{})){if(!/^(?:(?:barn|swamp|endless):)?(?:easy|normal|chaos)$/.test(k)||!r||typeof r!=='object')continue;distance=Math.max(distance,Number(r.distance)||0);wins+=Number(r.wins)||0}return ['classic',...(distance>=2400?['gold']:[]),...(wins>=1?['ninja']:[]),...(wins>=3?['rebel']:[])]}
 function result(s){return {won:s.state==='won',distance:Math.floor(s.x),time:s.clock,cleared:s.cleared}}
 function duelWinner(results){if(results.length!==2)return null;const [a,b]=results;if(a.won!==b.won)return a.won?1:2;if(a.distance!==b.distance)return a.distance>b.distance?1:2;if(a.won&&b.won&&Math.abs(a.time-b.time)>.01)return a.time<b.time?1:2;return 0}
 const settings={easy:{label:'Tranquilo',speed:115,air:155,gravity:730,jump:330,width:.83,height:.8},normal:{label:'Desafio',speed:130,air:160,gravity:780,jump:330,width:1,height:1},chaos:{label:'Caos',speed:155,air:180,gravity:850,jump:345,width:1.08,height:1.12}};
 function create(difficulty='normal',stage='farm',seed=12345){
  const cfg=settings[difficulty]||settings.normal,track=stageInfo(stage);
- const s={difficulty:settings[difficulty]?difficulty:'normal',cfg,stage:stage==='endless'||stages[stage]?stage:'farm',goal:track.finish,obstacles:track.layout.map(([x,type,w],i)=>({x,type,w:w*cfg.width,h:(type==='hay'?30:type==='crate'?41:type==='stump'?34:type==='stone'?36:32)*cfg.height,i})),x:0,y:0,vy:0,clock:0,ready:2,grounded:true,state:'ready',jumps:0,cleared:0,events:[],passed:new Set(),reason:'',seed:seed>>>0,rng:seed>>>0,nextX:320,nextId:0,bosses:0};extend(s);return s;
+ const s={difficulty:settings[difficulty]?difficulty:'normal',cfg,stage:stage==='endless'||stages[stage]?stage:'farm',goal:track.finish,obstacles:track.layout.map(([x,type,w],i)=>({x,type,w:w*cfg.width,h:(type==='hay'?30:type==='crate'?41:type==='stump'?34:type==='stone'?36:32)*cfg.height,i})),x:0,y:0,vy:0,clock:0,ready:2,grounded:true,state:'ready',jumps:0,cleared:0,events:[],passed:new Set(),reason:'',seed:seed>>>0,rng:seed>>>0,nextX:320,nextId:0,bosses:0,coins:0,shield:0,boostUntil:0,magnetUntil:0,nextCoin:120,ignored:new Set()};extend(s);return s;
 }
 function start(s){s.state='playing';s.events.push({type:'start'})}
 function obstacleX(o,t){return o.type==='boss'?o.x+Math.sin(t*o.boss.speed+o.i)*o.boss.amp:o.type==='barrel'?o.x+Math.sin(t*1.4+o.i)*22:o.x}
@@ -45,16 +45,17 @@ function step(s,dt,controls={}){
  if(s.ready>0){s.ready=Math.max(0,s.ready-dt);if(!s.ready)s.events.push({type:'kickoff'});return}
  s.clock+=dt;
  const {cfg}=s;
- if(controls.jump&&s.grounded){s.grounded=false;s.vy=-cfg.jump;s.jumps++;s.events.push({type:'jump',x:s.x})}
+ if(controls.jump&&s.grounded){s.grounded=false;s.vy=-cfg.jump*(s.clock<s.boostUntil?1.18:1);s.jumps++;s.events.push({type:'jump',x:s.x})}
  const speed=s.grounded?(controls.walk?cfg.speed:0):cfg.air;
  const prevY=s.y;s.x+=speed*dt;extend(s);
+ while(s.x+(s.clock<s.magnetUntil?45:10)>=s.nextCoin){s.coins++;s.nextCoin+=120;s.events.push({type:'coin',x:s.x});if(s.coins%15===0){s.shield=1;s.events.push({type:'power',name:'Escudo'})}else if(s.coins%15===5){s.boostUntil=s.clock+5;s.events.push({type:'power',name:'Superpulo'})}else if(s.coins%15===10){s.magnetUntil=s.clock+8;s.events.push({type:'power',name:'Ímã'})}}
  const pit=s.obstacles.some(o=>o.type==='pit'&&s.x>o.x+2&&s.x<o.x+o.w-2);
  if(s.grounded&&pit)s.grounded=false;
  if(!s.grounded){s.vy+=cfg.gravity*dt;s.y+=s.vy*dt;if(!pit&&prevY<=0&&s.y>=0&&s.vy>=0){s.y=0;s.vy=0;s.grounded=true}}
  for(const o of s.obstacles){
   const x=obstacleX(o,s.clock);
   if(s.stage==='endless'&&x-s.x<265&&!o.announced){o.announced=true;if(o.type==='boss')s.events.push({type:'boss-warning',name:o.boss.name,x:o.x});if(o.hidden){o.revealed=true;s.events.push({type:'surprise',obstacle:o.type,x:o.x})}}
-  if(o.type!=='pit'&&s.x+10>x&&s.x-10<x+o.w&&s.y>-o.h+3){end(s,o.type==='boss'?'O chefão venceu!':o.type==='barrel'?'Bateu no barril!':o.type==='hay'?'Tropeçou no feno!':o.type==='stump'?'Tropeçou no tronco!':o.type==='stone'?'Bateu na pedra!':'Bateu na caixa!');return}
+  if(!s.ignored.has(o.i)&&o.type!=='pit'&&s.x+10>x&&s.x-10<x+o.w&&s.y>-o.h+3){if(s.shield){s.shield=0;s.ignored.add(o.i);s.events.push({type:'shield'});continue}end(s,o.type==='boss'?'O chefão venceu!':o.type==='barrel'?'Bateu no barril!':o.type==='hay'?'Tropeçou no feno!':o.type==='stump'?'Tropeçou no tronco!':o.type==='stone'?'Bateu na pedra!':'Bateu na caixa!');return}
   if(!s.passed.has(o.i)&&s.x>x+o.w+24){s.passed.add(o.i);s.cleared++;s.events.push({type:'clear',obstacle:o.type,x:s.x});if(o.type==='boss'){s.bosses++;s.events.push({type:'boss-clear',name:o.boss.name,bosses:s.bosses,x:s.x})}}
  }
  if(s.y>110){end(s,'Caiu no buraco!');return}
