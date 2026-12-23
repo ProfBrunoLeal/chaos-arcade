@@ -1,3 +1,9 @@
+## Chicken Panic 0.6.1 — Mission Chaos — 2026-12-23
+
+- Moedas, poderes automáticos e quatro conquistas locais.
+- Limite de moedas no fim das fases e limpeza de obstáculos protegidos no modo infinito.
+- Validação de regressão e gravação real pendentes.
+
 # Histórico
 
 ## Chicken Panic 0.4 — Endless Panic — 2026-12-22
