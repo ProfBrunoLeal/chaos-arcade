@@ -1,3 +1,9 @@
+## Chicken Panic 1.0
+
+- Versão principal com três fases, Fuga Infinita, duelo local, moedas, poderes, personagens e conquistas. As versões 0.4 e 0.9 seguem acessíveis pela página do jogo.
+- Atalho de gravação no menu e controles de marcação e salvamento junto aos comandos da partida. O último vídeo fica disponível na sessão durante testes de voz e tentativas de gravação. Uma nova gravação bem-sucedida atualiza a prévia.
+- A primeira gravação de progresso da v1.0 salva os melhores resultados por fase e dificuldade das versões 0.4 e 0.9. Moedas e tempos vêm da 0.9, que usa as mesmas regras de jogo da 1.0.
+
 ## Chicken Panic 0.9 — Creator Edition
 
 - Edição experimental em `games/chicken-panic/creator.html`, acessível pelo portal.
