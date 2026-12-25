@@ -4,9 +4,20 @@
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const stamp=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const round=s=>Math.round(s*10)/10;
-function highlights(duration,marks){
+function highlights(duration,marks,info){
  const d=Math.max(0,Number(duration)||0);if(d<2)return [];
- const result=[],push=(id,label,start,end)=>{start=round(clamp(start,0,d));end=round(clamp(end,0,d));if(end-start>=1.5&&!result.some(x=>Math.abs(x.start-start)<.3&&Math.abs(x.end-end)<.3))result.push({id,label,start,end})};
+ const result=[],push=(id,label,start,end)=>{start=round(clamp(start,0,d));end=round(clamp(end,0,d));if(end-start>=1.5&&!result.some(x=>x.id===id||(Math.abs(x.start-start)<.3&&Math.abs(x.end-end)<.3)))result.push({id,label,start,end})};
+ if(info?.edition==='creator'){
+  const picks=marks.slice().reverse();
+  const manual=picks.find(m=>m.type==='creator-manual');
+  const boss=picks.find(m=>m.type==='boss-clear');
+  const power=picks.find(m=>m.type==='creator-power');
+  const ending=picks.find(m=>m.type==='chicken-end');
+  if(manual)push('manual','Momento marcado',manual.at-7,manual.at+7);
+  if(boss)push('boss','Chefão superado',boss.at-9,boss.at+6);
+  if(power)push('power',power.data?.label||'Poder ativado',power.at-4,power.at+9);
+  if(ending)push('chicken-result','Desfecho da galinha',ending.at-12,ending.at+3);
+ }
  const final=marks.slice().reverse().find(m=>m.type==='champion');
  if(final)push('final','Final e campeão',Math.max(0,final.at-15),Math.min(d,final.at+2.5));
  else push('ending','Trecho final',d-18,d);
@@ -30,7 +41,7 @@ function highlights(duration,marks){
 function publication(info){
  if(info?.gameName==='Chicken Panic'){
   const won=info.outcome==='won',lost=info.outcome==='lost',distance=Number(info.distance)||0;
-  return {title:'Chicken Panic | '+(won?'A galinha escapou!':lost?'Pânico na fazenda!':'Até onde a galinha chega?')+' · '+distance+' pts',description:'Desafio Chicken Panic · '+(info.difficulty||'Corrida')+(info.stage?' · '+info.stage:'')+(info.player?' · Jogador '+info.player:'')+'\nDistância: '+distance+(info.goal==null?' pts':' / '+info.goal)+' · Obstáculos superados: '+info.obstacles+(info.goal==null?' · Chefões: '+(info.bosses||0):'')+'\nVocê conseguiria chegar mais longe?\n#ChickenPanic #ChaosArcade #Shorts'};
+  return {title:'Chicken Panic | '+(won?'A galinha escapou!':lost?'Pânico na fazenda!':'Até onde a galinha chega?')+' · '+distance+' pts',description:'Desafio Chicken Panic · '+(info.difficulty||'Corrida')+(info.stage?' · '+info.stage:'')+(info.player?' · Jogador '+info.player:'')+'\nDistância: '+distance+(info.goal==null?' pts':' / '+info.goal)+' · Obstáculos superados: '+info.obstacles+(info.edition==='creator'?' · Moedas: '+(Number(info.coins)||0):'')+(info.goal==null?' · Chefões: '+(info.bosses||0):'')+'\nVocê conseguiria chegar mais longe?\n#ChickenPanic #ChaosArcade #Shorts'};
  }
 
  const roster=(info?.clubs||[]).map(c=>c.name||c.code),game=info?.gameName||'Football Battle',marble=game==='Marble Wars',duel=roster.length===2?roster.join(' × '):roster.length+(info?.kind==='marbles'?' bolinhas':info?.kind==='nations'?' seleções':' clubes');
@@ -80,7 +91,7 @@ let clipURL=null,busy=false;
 const tag=(name,text)=>{const el=document.createElement(name);if(text!==undefined)el.textContent=text;return el};
 function dispose(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}}
 function render(container,video,source){
- dispose();const clips=highlights(source.duration,source.marks||[]),info=source.info||{},meta=publication(info);
+ dispose();const info=source.info||{},clips=highlights(source.duration,source.marks||[],info),meta=publication(info);
  const panel=tag('section');panel.style.cssText='max-width:540px;margin:12px auto;padding:12px;text-align:left;border:1px solid #475569;border-radius:10px;background:#172338';
  panel.append(tag('h3','Production Studio'));
  const note=tag('p','Melhores momentos sugeridos a partir dos eventos da partida. O vídeo completo fica disponível acima.');note.style.fontSize='13px';panel.append(note);

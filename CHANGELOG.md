@@ -1,3 +1,10 @@
+## Chicken Panic 0.9 — Creator Edition
+
+- Edição experimental em `games/chicken-panic/creator.html`, acessível pelo portal.
+- Gravação vertical em 720 × 1280 por padrão. Preferência por MP4 com alternativa WebM, conforme o navegador.
+- Marcação manual durante a gravação. O painel prioriza o trecho marcado, chefões, poderes e o desfecho da partida. O texto de publicação inclui moedas acumuladas na rodada.
+- O vídeo completo fica disponível ao encerrar a gravação. O recorte direto depende do suporte a captura de vídeo do navegador.
+
 ## Chicken Panic 0.6.1 — Mission Chaos — 2026-12-23
 
 - Moedas, poderes automáticos e quatro conquistas locais.
