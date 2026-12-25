@@ -1,0 +1,172 @@
+(() => {
+  'use strict';
+
+  const engine = window.TrustNothing;
+  const canvas = document.querySelector('#game');
+  const ctx = canvas.getContext('2d');
+  const status = document.querySelector('#status');
+  const deaths = document.querySelector('#deaths');
+  const light = '#eeeede';
+  const dark = '#131412';
+  const stepTime = 1 / 120;
+  const directions = {ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right'};
+  const keys = new Set();
+  const pointers = new Map();
+  let state = engine.create();
+  let jump = false;
+  let previousTime = 0;
+  let lag = 0;
+
+  function clearInput() {
+    keys.clear();
+    pointers.clear();
+    jump = false;
+  }
+
+  function say(message) {
+    status.textContent = message;
+    deaths.textContent = 'Mortes ' + state.deaths;
+  }
+
+  function bindPointer(action) {
+    const button = document.querySelector('#' + action);
+    button.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      if (action === 'jump') jump = true;
+      else pointers.set(event.pointerId, action);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(type, event => pointers.delete(event.pointerId));
+    }
+    if (action === 'jump') {
+      button.addEventListener('click', event => {
+        if (event.detail === 0) jump = true;
+      });
+    }
+  }
+
+  for (const action of ['left', 'right', 'jump']) bindPointer(action);
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.matches?.('input, select, textarea, [contenteditable]')) return;
+    const direction = directions[event.code];
+    const jumps = event.code === 'ArrowUp' ||
+      (event.code === 'Space' && !event.target.matches?.('a, button'));
+    if (!direction && !jumps) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (direction) keys.add(event.code);
+    if (jumps) jump = true;
+  });
+  window.addEventListener('keyup', event => keys.delete(event.code));
+  window.addEventListener('blur', clearInput);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInput();
+      previousTime = lag = 0;
+    }
+  });
+  document.querySelector('#reset').addEventListener('click', () => {
+    state = engine.create();
+    clearInput();
+    say('Chegue à porta. Preste atenção aos sinais do cenário.');
+    canvas.focus({preventScroll: true});
+  });
+  canvas.tabIndex = 0;
+
+  function rect(x, y, width, height, color = light) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), width, height);
+  }
+
+  function triangle(x, base, width, height) {
+    ctx.fillStyle = light;
+    ctx.beginPath();
+    ctx.moveTo(x, base);
+    ctx.lineTo(x + width / 2, base - height);
+    ctx.lineTo(x + width, base);
+    ctx.fill();
+  }
+
+  function signal(x, y, label) {
+    rect(x - 25, y - 13, 50, 24);
+    ctx.fillStyle = dark;
+    ctx.font = 'bold 16px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, y + 5);
+  }
+
+  function draw() {
+    const {width, height, ground, floor, spikes, press, exit, halfPlayer, playerHeight} = engine;
+    const slab = engine.phase(state, 'floor', floor);
+    const spikesPhase = engine.phase(state, 'spikes', spikes);
+    const pressPhase = engine.phase(state, 'press', press);
+    rect(0, 0, width, height, dark);
+    rect(14, 68, width - 28, 2);
+    rect(0, ground, floor.left, 5);
+    rect(floor.right, ground, width - floor.right, 5);
+    for (let x = 4; x < width; x += 14) {
+      if (x > floor.left - 9 && x < floor.right) continue;
+      rect(x, ground + 11, 7, 2);
+    }
+
+    if (slab !== 'active') {
+      const y = ground + (slab === 'warning' ? 3 : 0);
+      rect(floor.left, y, floor.right - floor.left, 12);
+      const center = (floor.left + floor.right) / 2;
+      rect(center - 4, y, 3, 4, dark);
+      rect(center - 2, y + 3, 5, 3, dark);
+      rect(center + 2, y + 5, 3, 7, dark);
+      if (slab === 'warning') signal(center, ground - 64, '!');
+    } else {
+      for (let x = floor.left + 7; x < floor.right - 5; x += 16) triangle(x, height - 3, 11, 9);
+    }
+
+    for (let x = spikes.left; x < spikes.right; x += 14) {
+      triangle(x, ground, 13, spikesPhase === 'active' ? 27 : 5);
+    }
+    if (spikesPhase === 'warning') signal((spikes.left + spikes.right) / 2, ground - 64, '!');
+
+    const bottom = engine.pressBottom(state);
+    rect(press.left + 20, 69, 9, bottom - 69);
+    rect(press.left, bottom - 25, press.right - press.left, 25);
+    for (let x = press.left + 5; x < press.right - 5; x += 10) rect(x, bottom - 17, 4, 9, dark);
+    if (pressPhase === 'warning') signal((press.left + press.right) / 2, bottom + 33, '!');
+
+    rect(exit - 16, ground - 62, 36, 62);
+    rect(exit - 12, ground - 58, 28, 58, dark);
+    rect(exit + 7, ground - 28, 4, 4);
+    rect(state.x - halfPlayer, state.y - playerHeight, halfPlayer * 2, playerHeight);
+    rect(state.x + 1, state.y - playerHeight + 5, 5, 5, dark);
+    if (state.won) {
+      rect(187, 132, 346, 60);
+      ctx.fillStyle = dark;
+      ctx.font = 'bold 28px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('VOCÊ SOBREVIVEU!', width / 2, 171);
+    }
+  }
+
+  function frame(now) {
+    if (previousTime) lag += Math.min(0.08, (now - previousTime) / 1000);
+    previousTime = now;
+    while (lag >= stepTime) {
+      const held = [...keys].map(code => directions[code]).concat([...pointers.values()]);
+      const result = engine.step(state, stepTime, {left: held.includes('left'), right: held.includes('right'), jump});
+      jump = false;
+      if (result === 'death') {
+        clearInput();
+        say(state.message);
+      } else if (result === 'win') {
+        clearInput();
+        say('Fase concluída com ' + state.deaths + (state.deaths === 1 ? ' morte.' : ' mortes.'));
+      }
+      lag -= stepTime;
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();

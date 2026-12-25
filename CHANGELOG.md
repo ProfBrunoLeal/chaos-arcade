@@ -1,3 +1,9 @@
+## Trust Nothing 0.3 — O Piso Avisa
+
+- Primeira fase da nova versão, com visual de duas cores, espinhos retráteis, piso que desaba e prensa com aviso. Cada armadilha tem uma dica ao causar uma morte.
+- Reinício imediato após a colisão, contador de mortes e controles de toque e teclado. O salto aceita o comando pouco antes de pousar e por um breve intervalo ao sair da borda.
+- O protótipo 0.2, com as seis fases originais, segue disponível pelo rodapé do jogo.
+
 ## Chicken Panic 1.0
 
 - Versão principal com três fases, Fuga Infinita, duelo local, moedas, poderes, personagens e conquistas. As versões 0.4 e 0.9 seguem acessíveis pela página do jogo.
