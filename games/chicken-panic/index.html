@@ -8,6 +8,7 @@
 #capture-actions button{flex:1;min-height:44px}
 #capture-stop{background:#7f2638}
 #capture-output:empty{display:none}
+#capture-output[inert]{opacity:.6}
 #capture-output a{overflow-wrap:anywhere}
 #previous-versions{font-size:13px;color:#cbd5e1}
 body.clean #previous-versions{display:none}
@@ -139,4 +140,4 @@ window.chaosRecorderActive = active => { $('#capture-actions').hidden = !active;
 window.chaosRecorderDone=()=>['won','lost','stopped'].includes(game.state);
 window.chaosProductionInfo=()=>({gameName:'Chicken Panic',edition:'creator',coins:game.coins,distance:Math.floor(game.x),goal:game.goal,outcome:game.state,obstacles:game.cleared,difficulty:P.settings[game.difficulty].label,stage:P.stageInfo(game.stage).label,bosses:game.bosses,character:P.skins[skin].label,player:duel?duel.turn:null});
 reset(false);requestAnimationFrame(loop);
-</script><script src="../../engine/production.js?v=1.8"></script><script src="../../engine/recorder.js?v=1.3"></script></body></html>
+</script><script src="../../engine/production.js?v=1.8"></script><script src="../../engine/recorder.js?v=1.4"></script></body></html>
