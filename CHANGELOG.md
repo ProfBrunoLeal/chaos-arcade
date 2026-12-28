@@ -1,3 +1,8 @@
+## Trust Nothing 0.4 — A Prensa Abre o Caminho
+
+- Segunda fase com prensa na entrada, piso que cede mais rápido e espinhos perto da saída.
+- Seletor de fases e botão de avanço após vencer a primeira. Mortes contadas por tentativa de fase, com reinício no início do percurso.
+
 ## Trust Nothing 0.3 — O Piso Avisa
 
 - Primeira fase da nova versão, com visual de duas cores, espinhos retráteis, piso que desaba e prensa com aviso. Cada armadilha tem uma dica ao causar uma morte.

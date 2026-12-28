@@ -19,11 +19,20 @@
   const floor = {left: 338, right: 429, warning: 0.22};
   const spikes = {left: 186, right: 227, warning: 0.31, live: 0.85, reach: 59};
   const press = {left: 530, right: 579, warning: 0.40, live: 0.92, reach: 68};
+  const levels = [
+    {name: 'O Piso Avisa', floor, spikes, press},
+    {
+      name: 'A Prensa Abre o Caminho',
+      press: {left: 167, right: 224, warning: 0.31, live: 0.82, reach: 66},
+      floor: {left: 314, right: 416, warning: 0.17},
+      spikes: {left: 524, right: 578, warning: 0.27, live: 0.98, reach: 62}
+    }
+  ];
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
-  function create(deaths = 0, message = '') {
+  function create(deaths = 0, message = '', level = levels[0]) {
     return {
-      x: start, y: ground, vy: 0, grounded: true,
+      level, x: start, y: ground, vy: 0, grounded: true,
       grace: 0, bufferedJump: 0, time: 0, deaths, message, won: false,
       armed: {floor: null, spikes: null, press: null}
     };
@@ -38,6 +47,7 @@
   }
 
   function pressBottom(state) {
+    const {press} = state.level;
     if (phase(state, 'press', press) !== 'active') return 114;
     const elapsed = state.time - state.armed.press - press.warning;
     const travel = Math.min(elapsed / 0.10, (press.live - elapsed) / 0.22);
@@ -50,12 +60,13 @@
   }
 
   function die(state, message) {
-    Object.assign(state, create(state.deaths + 1, message));
+    Object.assign(state, create(state.deaths + 1, message, state.level));
     return 'death';
   }
 
   function step(state, dt, input = {}) {
     if (state.won) return;
+    const {floor, spikes, press} = state.level;
     state.time += dt;
     state.bufferedJump = input.jump ? 0.105 : Math.max(0, state.bufferedJump - dt);
     state.grace = state.grounded ? 0.075 : Math.max(0, state.grace - dt);
@@ -97,5 +108,5 @@
   }
 
   return {width, height, ground, halfPlayer, playerHeight, start, exit, floor, spikes,
-    press, create, phase, pressBottom, step};
+    press, levels, create, phase, pressBottom, step};
 });

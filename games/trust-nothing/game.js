@@ -6,6 +6,10 @@
   const ctx = canvas.getContext('2d');
   const status = document.querySelector('#status');
   const deaths = document.querySelector('#deaths');
+  const levelName = document.querySelector('#level-name');
+  const levelSelect = document.querySelector('#level-select');
+  const next = document.querySelector('#next');
+  const objective = 'Chegue à porta. Preste atenção aos sinais do cenário.';
   const light = '#eeeede';
   const dark = '#131412';
   const stepTime = 1 / 120;
@@ -26,6 +30,16 @@
   function say(message) {
     status.textContent = message;
     deaths.textContent = 'Mortes ' + state.deaths;
+  }
+
+  function startLevel() {
+    state = engine.create(0, '', engine.levels[levelSelect.selectedIndex]);
+    clearInput();
+    levelName.textContent = state.level.name.toUpperCase();
+    canvas.setAttribute('aria-label', state.level.name + ' — percurso de plataforma');
+    next.hidden = true;
+    say(objective);
+    canvas.focus({preventScroll: true});
   }
 
   function bindPointer(action) {
@@ -67,11 +81,11 @@
       previousTime = lag = 0;
     }
   });
-  document.querySelector('#reset').addEventListener('click', () => {
-    state = engine.create();
-    clearInput();
-    say('Chegue à porta. Preste atenção aos sinais do cenário.');
-    canvas.focus({preventScroll: true});
+  document.querySelector('#reset').addEventListener('click', startLevel);
+  levelSelect.addEventListener('change', startLevel);
+  next.addEventListener('click', () => {
+    levelSelect.selectedIndex += 1;
+    startLevel();
   });
   canvas.tabIndex = 0;
 
@@ -98,7 +112,8 @@
   }
 
   function draw() {
-    const {width, height, ground, floor, spikes, press, exit, halfPlayer, playerHeight} = engine;
+    const {width, height, ground, exit, halfPlayer, playerHeight} = engine;
+    const {floor, spikes, press} = state.level;
     const slab = engine.phase(state, 'floor', floor);
     const spikesPhase = engine.phase(state, 'spikes', spikes);
     const pressPhase = engine.phase(state, 'press', press);
@@ -160,6 +175,7 @@
         say(state.message);
       } else if (result === 'win') {
         clearInput();
+        next.hidden = levelSelect.selectedIndex === engine.levels.length - 1;
         say('Fase concluída com ' + state.deaths + (state.deaths === 1 ? ' morte.' : ' mortes.'));
       }
       lag -= stepTime;

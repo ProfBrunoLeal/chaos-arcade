@@ -18,6 +18,8 @@
     .hud{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:2px solid var(--ink);font:700 13px monospace}
     canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
     .controls{margin-top:10px}
+    .level-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .level-controls select{min-height:46px;max-width:100%;font:inherit}
     button{border:2px solid var(--ink);background:var(--dark);color:var(--ink);min-height:46px;padding:0 10px;font:700 14px system-ui;cursor:pointer;touch-action:none;user-select:none}
     button:active,#jump{background:var(--ink);color:var(--dark)}
     #jump:active{background:var(--dark);color:var(--ink)}
@@ -28,9 +30,9 @@
 </head>
 <body>
   <main>
-    <header><a href="../../">← Chaos Arcade</a><h1>TRUST NOTHING</h1><span>v0.3</span></header>
+    <header><a href="../../">← Chaos Arcade</a><h1>TRUST NOTHING</h1><span>v0.4</span></header>
     <div class="arena">
-      <div class="hud"><span>O PISO AVISA</span><span id="deaths">Mortes 0</span></div>
+      <div class="hud"><span id="level-name">O PISO AVISA</span><span id="deaths">Mortes 0</span></div>
       <canvas id="game" width="720" height="368" aria-label="Percurso de plataforma com três armadilhas">Use um navegador com suporte a Canvas.</canvas>
     </div>
     <div class="controls">
@@ -39,12 +41,19 @@
         <button type="button" id="right" aria-label="Andar para a direita">▶</button>
         <button type="button" id="jump">▲ Pular</button>
       </div>
-      <button type="button" id="reset">Recomeçar</button>
+      <div class="level-controls">
+        <select id="level-select" aria-label="Selecionar fase" autocomplete="off">
+          <option>1 · O Piso Avisa</option>
+          <option>2 · A Prensa Abre o Caminho</option>
+        </select>
+        <button type="button" id="reset">Recomeçar</button>
+        <button type="button" id="next" hidden>Próxima fase →</button>
+      </div>
     </div>
     <p id="status" role="status">Chegue à porta. Preste atenção aos sinais do cenário.</p>
     <footer><span>Teclado: ← → ou A/D, espaço ou ↑ para pular.</span><a href="classic.html">Protótipo v0.2</a></footer>
   </main>
-  <script src="../../engine/trust-nothing.js?v=0.3"></script>
-  <script src="game.js?v=0.3"></script>
+  <script src="../../engine/trust-nothing.js?v=0.4"></script>
+  <script src="game.js?v=0.4"></script>
 </body>
 </html>
