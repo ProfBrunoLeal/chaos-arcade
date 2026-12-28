@@ -1,3 +1,8 @@
+## Trust Nothing 0.5 — Fora de Fase
+
+- Terceira fase com barreira pulsante. Um aviso antecede a ativação e o jogador pode cruzar quando o feixe apaga.
+- A terceira fase aparece no seletor e pode ser acessada ao concluir a segunda.
+
 ## Trust Nothing 0.4 — A Prensa Abre o Caminho
 
 - Segunda fase com prensa na entrada, piso que cede mais rápido e espinhos perto da saída.

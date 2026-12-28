@@ -113,7 +113,7 @@
 
   function draw() {
     const {width, height, ground, exit, halfPlayer, playerHeight} = engine;
-    const {floor, spikes, press} = state.level;
+    const {floor, spikes, press, gate} = state.level;
     const slab = engine.phase(state, 'floor', floor);
     const spikesPhase = engine.phase(state, 'spikes', spikes);
     const pressPhase = engine.phase(state, 'press', press);
@@ -148,6 +148,18 @@
     rect(press.left, bottom - 25, press.right - press.left, 25);
     for (let x = press.left + 5; x < press.right - 5; x += 10) rect(x, bottom - 17, 4, 9, dark);
     if (pressPhase === 'warning') signal((press.left + press.right) / 2, bottom + 33, '!');
+
+    if (gate) {
+      const phase = engine.gatePhase(state);
+      const center = (gate.left + gate.right) / 2;
+      rect(gate.left - 4, gate.top, gate.right - gate.left + 8, 9);
+      rect(gate.left - 4, ground - 8, gate.right - gate.left + 8, 8);
+      if (phase === 'active') {
+        rect(gate.left, gate.top, gate.right - gate.left, ground - gate.top);
+        rect(center - 2, gate.top + 9, 4, ground - gate.top - 17, dark);
+      }
+      if (phase === 'warning') signal(center, gate.top + 37, '!');
+    }
 
     rect(exit - 16, ground - 62, 36, 62);
     rect(exit - 12, ground - 58, 28, 58, dark);
