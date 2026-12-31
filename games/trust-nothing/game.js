@@ -7,6 +7,7 @@
   const status = document.querySelector('#status');
   const deaths = document.querySelector('#deaths');
   const levelName = document.querySelector('#level-name');
+  const campaign = document.querySelector('#campaign');
   const levelSelect = document.querySelector('#level-select');
   const next = document.querySelector('#next');
   const objective = 'Fase {n}/6: chegue à porta. Observe os sinais e escolha a hora de avançar.';
@@ -43,13 +44,15 @@
 
   function say(message) {
     status.textContent = message;
-    deaths.textContent = 'Mortes ' + state.deaths;
+    const best = progress.bestDeaths[currentLevel];
+    deaths.textContent = 'Mortes ' + state.deaths + (best === null ? '' : ' · recorde ' + best);
   }
 
   function updateLevelLocks() {
     [...levelSelect.options].forEach((option, index) => {
       option.disabled = index >= progress.unlocked;
     });
+    campaign.textContent = 'Desbloqueadas ' + progress.unlocked + '/6';
   }
 
   function saveProgress() {
