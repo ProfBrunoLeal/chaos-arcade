@@ -33,6 +33,27 @@
       floor: {left: 280, right: 375, warning: 0.19},
       gate: {left: 443, right: 462, top: 72, period: 2.0, warning: 0.45, live: 0.80},
       press: {left: 556, right: 605, warning: 0.38, live: 0.85, reach: 66}
+    },
+    {
+      name: 'A Câmara Invertida',
+      press: {left: 142, right: 194, warning: 0.30, live: 0.86, reach: 66},
+      spikes: {left: 270, right: 322, warning: 0.28, live: 0.90, reach: 62},
+      floor: {left: 388, right: 478, warning: 0.18},
+      gate: {left: 548, right: 568, top: 72, period: 2.3, warning: 0.48, live: 0.76}
+    },
+    {
+      name: 'Ritmo de Fuga',
+      spikes: {left: 132, right: 175, warning: 0.29, live: 0.82, reach: 62},
+      press: {left: 248, right: 300, warning: 0.33, live: 0.90, reach: 68},
+      gate: {left: 378, right: 398, top: 72, period: 1.9, warning: 0.42, live: 0.72},
+      floor: {left: 472, right: 558, warning: 0.17}
+    },
+    {
+      name: 'Última Mentira',
+      press: {left: 128, right: 178, warning: 0.32, live: 0.88, reach: 66},
+      floor: {left: 226, right: 306, warning: 0.17},
+      spikes: {left: 360, right: 408, warning: 0.31, live: 0.88, reach: 62},
+      gate: {left: 506, right: 528, top: 72, period: 2.2, warning: 0.44, live: 0.74}
     }
   ];
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -55,6 +76,7 @@
 
   function gatePhase(state) {
     const {gate} = state.level;
+    if (!gate) return 'idle';
     const elapsed = state.time % gate.period;
     if (elapsed < gate.warning) return 'warning';
     if (elapsed < gate.warning + gate.live) return 'active';
@@ -63,7 +85,7 @@
 
   function pressBottom(state) {
     const {press} = state.level;
-    if (phase(state, 'press', press) !== 'active') return 114;
+    if (!press || phase(state, 'press', press) !== 'active') return 114;
     const elapsed = state.time - state.armed.press - press.warning;
     const travel = Math.min(elapsed / 0.10, (press.live - elapsed) / 0.22);
     return 114 + (ground - 114) * clamp(travel, 0, 1);
@@ -93,10 +115,10 @@
 
     state.x = clamp(state.x + ((input.right ? 1 : 0) - (input.left ? 1 : 0)) * speed * dt,
       halfPlayer, width - halfPlayer);
-    if (state.armed.spikes === null && state.x + spikes.reach >= spikes.left) state.armed.spikes = state.time;
-    if (state.armed.press === null && state.x + press.reach >= press.left) state.armed.press = state.time;
-    const onSlab = state.x > floor.left && state.x < floor.right;
-    if (state.armed.floor === null && onSlab && state.y >= ground) state.armed.floor = state.time;
+    if (spikes && state.armed.spikes === null && state.x + spikes.reach >= spikes.left) state.armed.spikes = state.time;
+    if (press && state.armed.press === null && state.x + press.reach >= press.left) state.armed.press = state.time;
+    const onSlab = floor && state.x > floor.left && state.x < floor.right;
+    if (floor && state.armed.floor === null && onSlab && state.y >= ground) state.armed.floor = state.time;
     const oldY = state.y;
     state.vy += gravity * dt;
     state.y += state.vy * dt;
@@ -109,11 +131,11 @@
       state.grounded = false;
     }
     if (state.y - playerHeight > height) return die(state, 'O piso rachado cedeu. Pule antes de parar sobre ele.');
-    if (phase(state, 'spikes', spikes) === 'active' &&
+    if (spikes && phase(state, 'spikes', spikes) === 'active' &&
         overlaps(state, spikes.left, spikes.right, ground - 27, ground)) {
       return die(state, 'Os espinhos sobem após o aviso. Espere que baixem ou pule por cima.');
     }
-    if (overlaps(state, press.left, press.right, 72, pressBottom(state))) {
+    if (press && overlaps(state, press.left, press.right, 72, pressBottom(state))) {
       return die(state, 'A prensa desce após o aviso. Passe quando ela subir.');
     }
     if (gate && gatePhase(state) === 'active' &&
@@ -126,6 +148,6 @@
     }
   }
 
-  return {width, height, ground, halfPlayer, playerHeight, start, exit, floor, spikes,
-    press, levels, create, phase, gatePhase, pressBottom, step};
+  return {width, height, ground, halfPlayer, playerHeight, start, exit, speed, gravity, jumpSpeed,
+    floor, spikes, press, levels, create, phase, gatePhase, pressBottom, step};
 });
