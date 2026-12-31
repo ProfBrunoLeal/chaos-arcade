@@ -1,6 +1,6 @@
 ## Trust Nothing 1.0 — Campanha Completa — 2026-12-31
 
-- Campanha ampliada de três para seis fases, com três percursos novos: A Câmara Invertida, Ritmo de Fuga e Última Mentira. Cada etapa combina prensa, espinhos, piso que cede e barreira pulsante com tempos de aviso próprios.
+- Campanha ampliada de três para seis fases, com três percursos novos: A Câmara Invertida, Ritmo de Fuga e Última Mentira. Os três percursos novos combinam prensa, espinhos, piso que cede e barreira pulsante em sequências diferentes, com tempos de aviso próprios.
 - Progressão salva localmente: vencer uma fase libera a próxima; fases futuras ficam bloqueadas até serem alcançadas. O seletor e o botão de avanço acompanham a campanha.
 - Recorde de mortes por fase, medalha de ouro sem mortes, reconhecimento de rota com até três mortes e botão para recomeçar a campanha após a última etapa.
 - Mantidos controles por teclado e toque, janela de salto tolerante, dicas após colisões e acesso ao protótipo clássico. O progresso é local ao navegador.
