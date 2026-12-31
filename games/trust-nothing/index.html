@@ -15,7 +15,7 @@
     h1{margin:0;font:900 clamp(23px,5vw,39px) monospace;letter-spacing:-.055em}
     a{color:inherit;text-underline-offset:4px}
     .arena{border:2px solid var(--ink)}
-    .hud{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:2px solid var(--ink);font:700 13px monospace}
+    .hud{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:2px solid var(--ink);font:700 13px monospace;flex-wrap:wrap}
     canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
     .controls{margin-top:10px}
     .level-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -30,10 +30,10 @@
 </head>
 <body>
   <main>
-    <header><a href="../../">← Chaos Arcade</a><h1>TRUST NOTHING</h1><span>v0.5</span></header>
+    <header><a href="../../">← Chaos Arcade</a><h1>TRUST NOTHING</h1><span>v1.0</span></header>
     <div class="arena">
-      <div class="hud"><span id="level-name">O PISO AVISA</span><span id="deaths">Mortes 0</span></div>
-      <canvas id="game" width="720" height="368" aria-label="Percurso de plataforma com três armadilhas">Use um navegador com suporte a Canvas.</canvas>
+      <div class="hud"><span id="level-name">1/6 · O PISO AVISA</span><span id="campaign">Desbloqueadas 1/6</span><span id="deaths">Mortes 0</span></div>
+      <canvas id="game" width="720" height="368" aria-label="Campanha de seis fases de plataforma">Use um navegador com suporte a Canvas.</canvas>
     </div>
     <div class="controls">
       <div class="movement">
@@ -46,15 +46,18 @@
           <option>1 · O Piso Avisa</option>
           <option>2 · A Prensa Abre o Caminho</option>
           <option>3 · Fora de Fase</option>
+          <option>4 · A Câmara Invertida</option>
+          <option>5 · Ritmo de Fuga</option>
+          <option>6 · Última Mentira</option>
         </select>
         <button type="button" id="reset">Recomeçar</button>
         <button type="button" id="next" hidden>Próxima fase →</button>
       </div>
     </div>
-    <p id="status" role="status">Chegue à porta. Preste atenção aos sinais do cenário.</p>
+    <p id="status" role="status">Campanha de seis fases: observe os avisos, atravesse os obstáculos e desbloqueie a próxima etapa.</p>
     <footer><span>Teclado: ← → ou A/D, espaço ou ↑ para pular.</span><a href="classic.html">Protótipo v0.2</a></footer>
   </main>
-  <script src="../../engine/trust-nothing.js?v=0.5"></script>
-  <script src="game.js?v=0.5"></script>
+  <script src="../../engine/trust-nothing.js?v=1.0"></script>
+  <script src="game.js?v=1.0"></script>
 </body>
 </html>
