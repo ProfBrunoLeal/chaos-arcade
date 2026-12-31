@@ -9,7 +9,21 @@
   const levelName = document.querySelector('#level-name');
   const levelSelect = document.querySelector('#level-select');
   const next = document.querySelector('#next');
-  const objective = 'Chegue à porta. Preste atenção aos sinais do cenário.';
+  const objective = 'Fase {n}/6: chegue à porta. Observe os sinais e escolha a hora de avançar.';
+  const progressKey = 'chaos-trust-nothing-v1';
+  const emptyProgress = () => ({unlocked: 1, bestDeaths: engine.levels.map(() => null)});
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey));
+      if (!saved || !Number.isInteger(saved.unlocked)) return emptyProgress();
+      return {
+        unlocked: Math.max(1, Math.min(engine.levels.length, saved.unlocked)),
+        bestDeaths: engine.levels.map((_, i) => Number.isInteger(saved.bestDeaths?.[i]) && saved.bestDeaths[i] >= 0 ? saved.bestDeaths[i] : null)
+      };
+    } catch (_) { return emptyProgress(); }
+  }
+  let progress = loadProgress();
+  let currentLevel = 0;
   const light = '#eeeede';
   const dark = '#131412';
   const stepTime = 1 / 120;
@@ -32,13 +46,27 @@
     deaths.textContent = 'Mortes ' + state.deaths;
   }
 
-  function startLevel() {
-    state = engine.create(0, '', engine.levels[levelSelect.selectedIndex]);
+  function updateLevelLocks() {
+    [...levelSelect.options].forEach((option, index) => {
+      option.disabled = index >= progress.unlocked;
+    });
+  }
+
+  function saveProgress() {
+    try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch (_) { /* O jogo segue sem gravação local. */ }
+    updateLevelLocks();
+  }
+
+  function startLevel(index = levelSelect.selectedIndex) {
+    currentLevel = Math.max(0, Math.min(progress.unlocked - 1, index));
+    levelSelect.selectedIndex = currentLevel;
+    state = engine.create(0, '', engine.levels[currentLevel]);
     clearInput();
-    levelName.textContent = state.level.name.toUpperCase();
-    canvas.setAttribute('aria-label', state.level.name + ' — percurso de plataforma');
+    levelName.textContent = (currentLevel + 1) + '/6 · ' + state.level.name.toUpperCase();
+    canvas.setAttribute('aria-label', state.level.name + ' — fase ' + (currentLevel + 1) + ' de 6');
     next.hidden = true;
-    say(objective);
+    next.textContent = currentLevel === engine.levels.length - 1 ? 'Jogar campanha de novo ↻' : 'Próxima fase →';
+    say(objective.replace('{n}', currentLevel + 1));
     canvas.focus({preventScroll: true});
   }
 
@@ -83,10 +111,7 @@
   });
   document.querySelector('#reset').addEventListener('click', startLevel);
   levelSelect.addEventListener('change', startLevel);
-  next.addEventListener('click', () => {
-    levelSelect.selectedIndex += 1;
-    startLevel();
-  });
+  next.addEventListener('click', () => startLevel(currentLevel === engine.levels.length - 1 ? 0 : currentLevel + 1));
   canvas.tabIndex = 0;
 
   function rect(x, y, width, height, color = light) {
@@ -187,13 +212,24 @@
         say(state.message);
       } else if (result === 'win') {
         clearInput();
-        next.hidden = levelSelect.selectedIndex === engine.levels.length - 1;
-        say('Fase concluída com ' + state.deaths + (state.deaths === 1 ? ' morte.' : ' mortes.'));
+        const previousBest = progress.bestDeaths[currentLevel];
+        progress.bestDeaths[currentLevel] = previousBest === null ? state.deaths : Math.min(previousBest, state.deaths);
+        progress.unlocked = Math.max(progress.unlocked, Math.min(engine.levels.length, currentLevel + 2));
+        saveProgress();
+        next.hidden = false;
+        const medal = state.deaths === 0 ? ' Medalha de ouro!' : state.deaths <= 3 ? ' Boa rota!' : '';
+        const campaignDone = currentLevel === engine.levels.length - 1;
+        say(campaignDone
+          ? 'Campanha concluída! ' + state.deaths + (state.deaths === 1 ? ' morte na última fase.' : ' mortes na última fase.') + medal
+          : 'Fase concluída com ' + state.deaths + (state.deaths === 1 ? ' morte.' : ' mortes.') + medal);
       }
       lag -= stepTime;
     }
     draw();
-    requestAnimationFrame(frame);
+    updateLevelLocks();
+  levelSelect.selectedIndex = Math.min(progress.unlocked - 1, engine.levels.length - 1);
+  startLevel(levelSelect.selectedIndex);
+  requestAnimationFrame(frame);
   }
 
   requestAnimationFrame(frame);
