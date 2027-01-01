@@ -1,3 +1,10 @@
+## Football Battle Studio 1.1 — América do Sul — 2027-01-01
+- Catálogo ampliado com 15 clubes sul-americanos: Estudiantes, Vélez, Rosario Central, Atlético Nacional, Millonarios, América de Cali, Universidad Católica, Universidad de Chile, Universitario, Alianza Lima, Sporting Cristal, Bolívar, The Strongest, Emelec e Libertad. Boca, River, Peñarol e os demais clubes existentes foram preservados.
+- Novos presets de clássicos da Argentina, Uruguai, Colômbia, Peru e Chile; seleções de 4 e 20 clubes com foco na Libertadores.
+- Filtro regional na montagem personalizada: Brasil, América do Sul, Europa e outras regiões; a busca por nome e sigla segue disponível.
+- Duas arenas com obstáculos físicos móveis: Caldeirão, com colunas orbitais, e Cordilheira, com pedras em trajetórias circulares. Incluem fases identificadas no painel e entram na seleção aleatória.
+- Preservados cinco arenas anteriores, duelo, batalha livre, campeonatos, histórico e gravador. Revisão estática feita; partida no navegador ainda não foi verificada.
+
 ## Trust Nothing 0.5 — Fora de Fase
 
 - Terceira fase com barreira pulsante. Um aviso antecede a ativação e o jogador pode cruzar quando o feixe apaga.
